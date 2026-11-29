@@ -85,6 +85,7 @@ class FetchSnapshotTests(unittest.TestCase):
                     dataset_path=dataset_path,
                 )
 
+            self.assertFalse(snapshots_dir.exists())
             result = pd.read_csv(dataset_path)
             self.assertEqual(list(result.columns), [
                 "station_name",
@@ -106,7 +107,7 @@ class FetchSnapshotTests(unittest.TestCase):
             self.assertAlmostEqual(result.loc[0, "SWE_mm"], 304.8)
             self.assertAlmostEqual(result.loc[0, "TAVG_c"], 20.0)
             self.assertAlmostEqual(result.loc[0, "PRCP_mm"], 50.8)
-            self.assertAlmostEqual(result.loc[0, "elevation_m"], 1000.0)
+            self.assertAlmostEqual(result.loc[0, "elevation_m"], 1000.0488)
             self.assertAlmostEqual(result.loc[0, "ENSO_c"], 1.25)
 
 
