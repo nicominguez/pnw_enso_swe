@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 import shutil
 import tempfile
@@ -23,7 +24,11 @@ def _get_response(url, params=None):
     return response.content
 
 
-def fetch_snapshot(config_path=CONFIG_PATH, snapshots_dir=SNAPSHOTS_DIR):
+def fetch_snapshot(
+    config_path=CONFIG_PATH,
+    snapshots_dir=SNAPSHOTS_DIR,
+    dataset_path=ROOT / "data" / "ds1.csv",
+):
     config = json.loads(Path(config_path).read_text())
     huc2 = str(config["study_area"]["huc2"])
     elevation_min = float(config["elevation_m"]["min"])
@@ -79,6 +84,7 @@ def fetch_snapshot(config_path=CONFIG_PATH, snapshots_dir=SNAPSHOTS_DIR):
             "periodRef": "START",
         }
         batches = []
+        batch_contents = []
         for start in range(0, len(station_ids), STATIONS_PER_REQUEST):
             params = {
                 **data_params,
@@ -90,6 +96,7 @@ def fetch_snapshot(config_path=CONFIG_PATH, snapshots_dir=SNAPSHOTS_DIR):
             content = _get_response(data_url, params)
             store_raw(relative_path, content)
             batches.append({"file": relative_path, "params": params})
+                batch_contents.append(content)
 
         noaa_content = _get_response(NOAA_URL)
         store_raw("raw/nino34.csv", noaa_content)
@@ -117,6 +124,16 @@ def fetch_snapshot(config_path=CONFIG_PATH, snapshots_dir=SNAPSHOTS_DIR):
         (snapshot_path / "manifest.json").write_text(
             json.dumps(manifest, indent=2) + "\n"
         )
+        dataset = _build_station_month_dataset(
+            stations_content,
+            batch_contents,
+            noaa_content,
+        )
+        dataset_path = Path(dataset_path)
+        dataset_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = dataset_path.with_suffix(".csv.tmp")
+        dataset.to_csv(temporary_path, index=False)
+        temporary_path.replace(dataset_path)
         complete = True
     finally:
         if not complete:
