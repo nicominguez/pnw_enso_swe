@@ -1,0 +1,18 @@
+{
+  "study_area": {
+    "huc2": "17"
+  },
+  "elevation_m": {
+    "min": 500.0,
+    "max": 4500.0
+  },
+  "elements": [
+    "WTEQ",
+    "TAVG",
+    "PRCP"
+  ],
+  "date_range": {
+    "start": "1980-12-01",
+    "end": "2026-04-01"
+  }
+}
