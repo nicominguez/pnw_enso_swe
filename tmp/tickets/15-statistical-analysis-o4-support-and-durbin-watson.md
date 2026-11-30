@@ -12,6 +12,7 @@ Produce station, season, condensation, post-condensation, and Durbin-Watson supp
 ## Implementation
 - Work under `src/o4/calc/`.
 - Count stations, seasons, seasons before and after condensation, and total points after condensation.
+- Read monthly support from `data/ds1.csv`, station-season support from `data/ds2.csv`, and calculate cell diagnostics from `data/ds3.csv`.
 - Calculate Durbin-Watson statistics per cell to justify HAC estimation.
 - Keep the analysis within the cell/zone model structure; do not add an unspecified spatial term.
 - Store summaries in `results/res4.json`.

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .results import update_result_file
+from src.results import update_result_file
 
 
 ROOT = Path(__file__).resolve().parents[3]

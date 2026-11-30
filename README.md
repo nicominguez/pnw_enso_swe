@@ -31,16 +31,23 @@ Dataset: [ENSO and SWE by zone and elevation (PNW)](https://www.kaggle.com/datas
 
 ```bash
 pip install -r requirements.txt
-python src/o1/ds1.py
-python src/o1/calc/summarize_ds1.py
-python src/o2/ds2.py
-python src/o2/calc/measure_temporal_autocorrelation.py
-python src/o2/calc/measure_selection_bias.py
-python src/o3/ds3.py
+# Data preparation
+python -m src.o1.ds1
+python -m src.o2.ds2
+python -m src.o3.ds3
+
+# Statistical analysis
+python -m src.o1.calc.summarize_ds1
+python -m src.o2.calc.measure_temporal_autocorrelation
+python -m src.o2.calc.measure_selection_bias
 python -m src.o4.calc.measure_selection_bias
-python src/o4/calc/measure_homoscedasticity.py
-python src/o4/calc/measure_station_season_stability.py
-python src/o4/calc/measure_support_and_durbin_watson.py
-python src/o4/calc/measure_hac_parameters.py
-python src/o4/coeff.py
+python -m src.o4.calc.measure_homoscedasticity
+python -m src.o4.calc.measure_station_season_stability
+python -m src.o4.calc.measure_support_and_durbin_watson
+python -m src.o4.calc.measure_hac_parameters
+python -m src.o4.coeff
+
+# Plotting
+python -m src.o2.graphs.monthly_swe_enso
+python -m src.o2.graphs.seasonal_relationships
 ```

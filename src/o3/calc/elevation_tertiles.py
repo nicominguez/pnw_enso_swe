@@ -1,7 +1,8 @@
-import json
 from pathlib import Path
 
 import pandas as pd
+
+from src.results import update_result_file
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -44,20 +45,10 @@ def calculate_elevation_tertiles(
     dataset = pd.read_csv(dataset_path)
     elevation_tertiles = derive_elevation_tertiles(dataset)
 
-    result_path = Path(result_path)
-    result_contents = result_path.read_text() if result_path.exists() else ""
-    if result_contents.strip():
-        results = json.loads(result_contents)
-        if not isinstance(results, dict):
-            raise ValueError(f"result file must contain a JSON object: {result_path}")
-    else:
-        results = {}
-
-    results["elevation_tertiles"] = elevation_tertiles
-    result_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = result_path.with_suffix(".json.tmp")
-    temporary_path.write_text(json.dumps(results, indent=2) + "\n")
-    temporary_path.replace(result_path)
+    update_result_file(
+        result_path,
+        {"elevation_tertiles": elevation_tertiles},
+    )
     return elevation_tertiles["cut_points_m"]
 
 

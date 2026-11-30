@@ -14,8 +14,8 @@ sys.path.insert(0, str(ROOT))
 from src.o1 import ds1
 
 
-class FetchSnapshotTests(unittest.TestCase):
-    def test_fetch_snapshot_writes_unit_explicit_station_month_data_and_overwrites(self):
+class FetchDs1Tests(unittest.TestCase):
+    def test_fetch_ds1_writes_unit_explicit_station_month_data_and_overwrites(self):
         stations = [
             {
                 "stationTriplet": "TEST:WA:SNTL",
@@ -60,7 +60,6 @@ class FetchSnapshotTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             config_path = tmp_path / "config.json"
-            snapshots_dir = tmp_path / "snapshots"
             dataset_path = tmp_path / "data" / "ds1.csv"
             config_path.write_text(
                 json.dumps(
@@ -79,13 +78,11 @@ class FetchSnapshotTests(unittest.TestCase):
             dataset_path.write_text("obsolete,stale,row\n")
 
             with patch.object(ds1, "_get_response", side_effect=response):
-                ds1.fetch_snapshot(
+                ds1.fetch_ds1(
                     config_path=config_path,
-                    snapshots_dir=snapshots_dir,
                     dataset_path=dataset_path,
                 )
 
-            self.assertFalse(snapshots_dir.exists())
             result = pd.read_csv(dataset_path)
             self.assertEqual(list(result.columns), [
                 "station_name",

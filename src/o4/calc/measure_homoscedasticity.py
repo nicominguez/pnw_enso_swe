@@ -1,10 +1,11 @@
-import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from statsmodels.stats.diagnostic import het_breuschpagan
+
+from src.results import update_result_file
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -96,24 +97,6 @@ def _test_scale(cell_seasons, response):
     }
 
 
-def _write_result(result_path, homoscedasticity):
-    result_path = Path(result_path)
-    contents = result_path.read_text() if result_path.exists() else ""
-    if contents.strip():
-        results = json.loads(contents)
-        if not isinstance(results, dict):
-            raise ValueError(f"result file must contain a JSON object: {result_path}")
-    else:
-        results = {}
-
-    results["homoscedasticity"] = homoscedasticity
-    result_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = result_path.with_suffix(".json.tmp")
-    temporary_path.write_text(json.dumps(results, indent=2) + "\n")
-    temporary_path.replace(result_path)
-    return results
-
-
 def measure_homoscedasticity(
     dataset_path=DEFAULT_DATASET_PATH,
     result_path=DEFAULT_RESULT_PATH,
@@ -144,7 +127,7 @@ def measure_homoscedasticity(
         "raw": _test_scale(cell_seasons, "cell_SWE_c"),
         "log1p": _test_scale(cell_seasons, "log1pSWE_mm"),
     }
-    return _write_result(result_path, homoscedasticity)
+    return update_result_file(result_path, {"homoscedasticity": homoscedasticity})
 
 
 def main():

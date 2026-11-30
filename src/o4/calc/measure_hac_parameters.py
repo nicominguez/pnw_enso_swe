@@ -1,4 +1,3 @@
-import json
 import math
 from pathlib import Path
 
@@ -6,28 +5,12 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
+from src.results import update_result_file
+
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DATASET_PATH = ROOT / "data" / "ds3.csv"
 DEFAULT_RESULT_PATH = ROOT / "results" / "res4.json"
-
-
-def _write_result(result_path, analysis):
-    result_path = Path(result_path)
-    contents = result_path.read_text() if result_path.exists() else ""
-    if contents.strip():
-        results = json.loads(contents)
-        if not isinstance(results, dict):
-            raise ValueError(f"result file must contain a JSON object: {result_path}")
-    else:
-        results = {}
-
-    results["hac_parameters"] = analysis
-    result_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = result_path.with_suffix(".json.tmp")
-    temporary_path.write_text(json.dumps(results, indent=2) + "\n")
-    temporary_path.replace(result_path)
-    return results
 
 
 def measure_hac_parameters(
@@ -209,7 +192,7 @@ def measure_hac_parameters(
         ),
         "by_cell": by_cell,
     }
-    return _write_result(result_path, analysis)
+    return update_result_file(result_path, {"hac_parameters": analysis})
 
 
 def main():

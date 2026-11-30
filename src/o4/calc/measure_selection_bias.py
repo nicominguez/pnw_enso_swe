@@ -1,4 +1,4 @@
-import json
+
 from pathlib import Path
 import tempfile
 
@@ -6,6 +6,8 @@ import pandas as pd
 
 from src.o3 import ds3
 from src.o3.calc.elevation_tertiles import derive_elevation_tertiles
+
+from src.results import update_result_file
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -67,24 +69,6 @@ def _swe_support(cell_seasons):
     }
 
 
-def _write_result(result_path, selection_bias):
-    result_path = Path(result_path)
-    contents = result_path.read_text() if result_path.exists() else ""
-    if contents.strip():
-        results = json.loads(contents)
-        if not isinstance(results, dict):
-            raise ValueError(f"result file must contain a JSON object: {result_path}")
-    else:
-        results = {}
-
-    results["selection_bias"] = selection_bias
-    result_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = result_path.with_suffix(".json.tmp")
-    temporary_path.write_text(json.dumps(results, indent=2) + "\n")
-    temporary_path.replace(result_path)
-    return results
-
-
 def measure_selection_bias(
     dataset_path=DEFAULT_DATASET_PATH,
     result_path=DEFAULT_RESULT_PATH,
@@ -136,7 +120,7 @@ def measure_selection_bias(
             "changes observed SWE support and its correlation with ENSO."
         ),
     }
-    return _write_result(result_path, selection_bias)
+    return update_result_file(result_path, {"selection_bias": selection_bias})
 
 
 def main():

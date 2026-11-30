@@ -1,4 +1,3 @@
-import hashlib
 import json
 from pathlib import Path
 
@@ -8,7 +7,6 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = ROOT / "config" / "initial_filter.json"
-SNAPSHOTS_DIR = ROOT / "data" / "snapshots"
 AWDB_URL = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1"
 NOAA_URL = "https://psl.noaa.gov/data/timeseries/month/data/nino34.long.anom.csv"
 STATIONS_PER_REQUEST = 25
@@ -65,6 +63,35 @@ def _element_values(record):
         values = element.get("values")
         if element_code and isinstance(values, list):
             values_by_element[element_code] = values
+    return values_by_element
+
+
+def _month_key(value):
+    month = _first_value(value, "month")
+    year = _first_value(value, "year")
+    if month is None or year is None:
+        date = pd.to_datetime(
+            _first_value(value, "date", "beginDate"),
+            errors="coerce",
+        )
+        if pd.isna(date):
+            return None
+        return int(date.year), int(date.month)
+    return int(year), int(month)
+
+
+def _values_by_month(element_values):
+    values_by_element = {}
+    for element_code, values in element_values.items():
+        monthly_values = {}
+        for value in values:
+            month_key = _month_key(value)
+            if month_key is not None:
+                monthly_values.setdefault(
+                    month_key,
+                    _first_value(value, "value", "val"),
+                )
+        values_by_element[element_code] = monthly_values
     return values_by_element
 
 
@@ -176,22 +203,10 @@ def _build_station_month_dataset(
             if station_triplet not in station_metadata.index:
                 continue
             metadata = station_metadata.loc[station_triplet]
-            element_values = _element_values(record)
-            monthly_dates = set()
-            for values in element_values.values():
-                for value in values:
-                    month = _first_value(value, "month")
-                    year = _first_value(value, "year")
-                    if month is None or year is None:
-                        date = pd.to_datetime(
-                            _first_value(value, "date", "beginDate"),
-                            errors="coerce",
-                        )
-                        if pd.notna(date):
-                            month = date.month
-                            year = date.year
-                    if month is not None and year is not None:
-                        monthly_dates.add((int(year), int(month)))
+            values_by_element = _values_by_month(_element_values(record))
+            monthly_dates = set().union(
+                *(values.keys() for values in values_by_element.values())
+            )
 
             for year, month in sorted(monthly_dates):
                 row = {
@@ -203,40 +218,21 @@ def _build_station_month_dataset(
                     "elevation_m": metadata["elevation_m"],
                     "huc6": metadata["huc6"],
                 }
-                for element_code, output_name, conversion in (
-                    ("WTEQ", "SWE_mm", 25.4),
-                    ("PRCP", "PRCP_mm", 25.4),
-                    ("TAVG", "TAVG_c", None),
+                for element_code, output_name in (
+                    ("WTEQ", "SWE_mm"),
+                    ("PRCP", "PRCP_mm"),
+                    ("TAVG", "TAVG_c"),
                 ):
-                    value = None
-                    for candidate in element_values.get(element_code, []):
-                        candidate_month = _first_value(candidate, "month")
-                        candidate_year = _first_value(candidate, "year")
-                        if candidate_month is None or candidate_year is None:
-                            candidate_date = pd.to_datetime(
-                                _first_value(candidate, "date", "beginDate"),
-                                errors="coerce",
-                            )
-                            if pd.notna(candidate_date):
-                                candidate_month = candidate_date.month
-                                candidate_year = candidate_date.year
-                        if (
-                            candidate_month is not None
-                            and candidate_year is not None
-                            and int(candidate_month) == month
-                            and int(candidate_year) == year
-                        ):
-                            value = pd.to_numeric(
-                                _first_value(candidate, "value", "val"),
-                                errors="coerce",
-                            )
-                            break
+                    value = pd.to_numeric(
+                        values_by_element.get(element_code, {}).get((year, month)),
+                        errors="coerce",
+                    )
                     if pd.isna(value):
                         row[output_name] = None
                     elif element_code == "TAVG":
                         row[output_name] = (float(value) - 32.0) * 5.0 / 9.0
                     else:
-                        row[output_name] = float(value) * conversion
+                        row[output_name] = float(value) * 25.4
                 rows.append(row)
 
     dataset = pd.DataFrame(rows)
@@ -280,9 +276,8 @@ def _build_station_month_dataset(
     return dataset
 
 
-def fetch_snapshot(
+def fetch_ds1(
     config_path=CONFIG_PATH,
-    snapshots_dir=SNAPSHOTS_DIR,
     dataset_path=ROOT / "data" / "ds1.csv",
 ):
     config = json.loads(Path(config_path).read_text())
@@ -344,22 +339,5 @@ def fetch_snapshot(
     return dataset_path
 
 
-def load_snapshot(snapshot_path):
-    snapshot_path = Path(snapshot_path)
-    manifest = json.loads((snapshot_path / "manifest.json").read_text())
-    for relative_path, expected_checksum in manifest["checksums"].items():
-        file_path = snapshot_path / relative_path
-        try:
-            file_path.resolve(strict=True).relative_to(snapshot_path.resolve())
-        except ValueError as error:
-            raise ValueError(
-                f"Snapshot file is outside the snapshot: {relative_path}"
-            ) from error
-        checksum = hashlib.sha256(file_path.read_bytes()).hexdigest()
-        if checksum != expected_checksum:
-            raise ValueError(f"Snapshot checksum mismatch: {relative_path}")
-    return manifest
-
-
 if __name__ == "__main__":
-    print(fetch_snapshot())
+    print(fetch_ds1())
