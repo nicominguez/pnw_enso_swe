@@ -1,4 +1,4 @@
-# 16 - Back-transform coefficients and confidence intervals
+# 17 - Back-transform coefficients and confidence intervals
 
 ## Category
 Statistical analysis - O3

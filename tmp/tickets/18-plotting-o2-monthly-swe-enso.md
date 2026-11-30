@@ -1,4 +1,4 @@
-# 17 - Plot Stampede Pass monthly SWE and ENSO
+# 18 - Plot Stampede Pass monthly SWE and ENSO
 
 ## Category
 Plotting - O2

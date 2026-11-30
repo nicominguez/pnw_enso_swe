@@ -1,4 +1,4 @@
-# 18 - Plot seasonal SWE/ENSO relationships
+# 19 - Plot seasonal SWE/ENSO relationships
 
 ## Category
 Plotting - O2

@@ -1,3 +1,4 @@
+import math
 import tempfile
 from pathlib import Path
 
@@ -95,6 +96,7 @@ def calculate_cell_season_means(
     dataset["cell_n_station-seasons"] = (
         dataset["cell_n_station-seasons"].fillna(0).astype(int)
     )
+    dataset["log1pSWE_mm"] = dataset["cell_SWE_c"].map(math.log1p)
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)

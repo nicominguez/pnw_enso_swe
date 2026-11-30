@@ -1,4 +1,4 @@
-# 19 - Plot HAC-adjusted coefficient intervals
+# 20 - Plot HAC-adjusted coefficient intervals
 
 ## Category
 Plotting - O3

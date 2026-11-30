@@ -1,4 +1,4 @@
-# 14 - Report support counts and Durbin-Watson per cell
+# 15 - Report support counts and Durbin-Watson per cell
 
 ## Category
 Statistical analysis - O3

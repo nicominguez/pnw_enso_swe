@@ -1,4 +1,4 @@
-# 15 - Calculate HAC parameters
+# 16 - Calculate HAC parameters
 
 ## Category
 Statistical analysis - O3

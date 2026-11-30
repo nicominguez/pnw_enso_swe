@@ -1,0 +1,10 @@
+{
+  "row_count": 134502,
+  "station_count": 295,
+  "season_count": 47,
+  "zone_count": 20,
+  "elevation_range_m": {
+    "min": 512.064,
+    "max": 2993.136
+  }
+}

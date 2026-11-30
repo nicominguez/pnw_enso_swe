@@ -1,4 +1,4 @@
-# 12 - Test homoscedasticity before and after SWE transformation
+# 13 - Test homoscedasticity before and after SWE transformation
 
 ## Category
 Statistical analysis - O3

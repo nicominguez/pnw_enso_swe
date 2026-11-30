@@ -1,4 +1,4 @@
-# 10 - Calculate elevation tertile cut-points
+# 11 - Calculate elevation tertile cut-points
 
 ## Category
 Statistical analysis - O3
