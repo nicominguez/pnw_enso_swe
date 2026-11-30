@@ -37,6 +37,124 @@ def _station_season(station, season, swe, enso, months):
 
 
 class SelectionBiasTests(unittest.TestCase):
+    def test_reports_unavailable_strata_when_no_seasons_are_retained(self):
+        rows = _station_season("Excluded only", 2000, 99.0, 0.0, [1])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            monthly_path = tmp_path / "ds1.csv"
+            result_path = tmp_path / "res2.json"
+            pd.DataFrame(rows).to_csv(monthly_path, index=False)
+            result = measure_selection_bias.measure_selection_bias(
+                monthly_dataset_path=monthly_path,
+                result_path=result_path,
+            )
+
+        jan = next(
+            stratum
+            for stratum in result["selection_bias"]["monthly_swe"]["strata"]
+            if stratum["station_name"] == "Excluded only"
+            and stratum["month"] == 1
+        )
+        self.assertEqual(result["selection_bias"]["after_filter"]["row_count"], 0)
+        self.assertEqual(jan["status"], "unavailable")
+        self.assertEqual(jan["retained_reference_count"], 0)
+        self.assertEqual(jan["excluded_observation_count"], 1)
+
+    def test_marks_station_month_strata_unavailable_below_reference_minimum(self):
+        rows = _station_season("Sparse", 2000, 50.0, 0.0, [12, 1, 2, 3, 4])
+        rows.extend(_station_season("Sparse", 2001, 999.0, 0.0, [1]))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            monthly_path = tmp_path / "ds1.csv"
+            result_path = tmp_path / "res2.json"
+            pd.DataFrame(rows).to_csv(monthly_path, index=False)
+            result = measure_selection_bias.measure_selection_bias(
+                monthly_dataset_path=monthly_path,
+                result_path=result_path,
+            )
+
+        jan = next(
+            stratum
+            for stratum in result["selection_bias"]["monthly_swe"]["strata"]
+            if stratum["station_name"] == "Sparse" and stratum["month"] == 1
+        )
+        self.assertEqual(jan["status"], "unavailable")
+        self.assertEqual(jan["retained_reference_count"], 1)
+        self.assertEqual(jan["excluded_observation_count"], 1)
+        self.assertEqual(
+            jan["reference_thresholds_mm"],
+            {"p10": None, "p90": None},
+        )
+        self.assertIsNone(jan["excluded"]["below_p10_fraction"])
+        self.assertIsNone(jan["retained"]["above_p90_fraction"])
+
+    def test_reports_monthly_swe_tails_against_retained_station_month_reference(
+        self,
+    ):
+        rows = []
+        rows.extend(
+            row
+            for season in range(2000, 2020)
+            for row in _station_season(
+                "Reference",
+                season,
+                (season - 2000) * 10.0,
+                0.0,
+                [12, 1, 2, 3, 4],
+            )
+        )
+        rows.extend(_station_season("Reference", 2020, -10.0, 0.0, [1]))
+        rows.extend(_station_season("Reference", 2021, 200.0, 0.0, [1]))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            monthly_path = tmp_path / "ds1.csv"
+            result_path = tmp_path / "res2.json"
+            pd.DataFrame(rows).to_csv(monthly_path, index=False)
+
+            result = measure_selection_bias.measure_selection_bias(
+                monthly_dataset_path=monthly_path,
+                result_path=result_path,
+            )
+
+        jan = next(
+            stratum
+            for stratum in result["selection_bias"]["monthly_swe"]["strata"]
+            if stratum["station_name"] == "Reference" and stratum["month"] == 1
+        )
+        interpretation = result["selection_bias"]["monthly_swe"]["interpretation"]
+        self.assertIn("no significance test", interpretation)
+        self.assertIn("do not establish randomness", interpretation)
+        self.assertIn("unobserved SWE", interpretation)
+        self.assertEqual(jan["status"], "available")
+        self.assertEqual(jan["retained_reference_count"], 20)
+        self.assertEqual(jan["excluded_observation_count"], 2)
+        self.assertEqual(jan["retained_observation_count"], 20)
+        self.assertEqual(
+            jan["reference_thresholds_mm"],
+            {"p10": 19.0, "p90": 171.0},
+        )
+        self.assertEqual(
+            jan["excluded"],
+            {
+                "below_p10_count": 1,
+                "below_p10_fraction": 0.5,
+                "above_p90_count": 1,
+                "above_p90_fraction": 0.5,
+            },
+        )
+        self.assertEqual(
+            jan["retained"],
+            {
+                "below_p10_count": 2,
+                "below_p10_fraction": 0.1,
+                "above_p90_count": 2,
+                "above_p90_fraction": 0.1,
+            },
+        )
+
     def test_reports_zero_support_when_dataset_has_no_winter_observations(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

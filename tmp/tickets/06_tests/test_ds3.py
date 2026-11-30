@@ -100,9 +100,14 @@ class MainTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             input_path = Path(tmp) / "ds2.csv"
             output_path = Path(tmp) / "ds3.csv"
+            result_path = Path(tmp) / "res3.json"
             frame.to_csv(input_path, index=False)
 
-            ds3.main(dataset_path=input_path, output_path=output_path)
+            ds3.main(
+                dataset_path=input_path,
+                output_path=output_path,
+                result_path=result_path,
+            )
 
             result = pd.read_csv(
                 output_path,

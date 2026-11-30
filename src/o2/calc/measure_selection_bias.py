@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_MONTHLY_DATASET_PATH = ROOT / "data" / "ds1.csv"
 DEFAULT_RESULT_PATH = ROOT / "results" / "res2.json"
 MINIMUM_OBSERVATIONS = 5
+MINIMUM_REFERENCE_OBSERVATIONS = 20
 WINTER_MONTHS = [12, 1, 2, 3, 4]
 
 
@@ -121,6 +122,99 @@ def _swe_support(seasons):
     }
 
 
+def _monthly_swe_selection_bias(monthly_dataset_path, retained):
+    dataset = pd.read_csv(monthly_dataset_path)
+    for column in ("month", "year", "SWE_mm"):
+        dataset[column] = pd.to_numeric(dataset[column], errors="coerce")
+
+    winter = dataset[
+        dataset["month"].isin(WINTER_MONTHS)
+        & dataset["year"].notna()
+        & dataset["month"].notna()
+        & dataset["SWE_mm"].notna()
+    ].copy()
+    winter["season"] = winter["year"] + winter["month"].eq(12).astype(int)
+    retained_seasons = retained[["station_name", "season"]].drop_duplicates()
+    winter = winter.merge(
+        retained_seasons.assign(_retained=True),
+        on=["station_name", "season"],
+        how="left",
+    )
+    winter["_retained"] = winter["_retained"].notna()
+
+    strata = []
+    for (station_name, month), observations in winter.groupby(
+        ["station_name", "month"],
+        dropna=False,
+    ):
+        retained_values = observations.loc[
+            observations["_retained"], "SWE_mm"
+        ]
+        excluded_values = observations.loc[
+            ~observations["_retained"], "SWE_mm"
+        ]
+        available = len(retained_values) >= MINIMUM_REFERENCE_OBSERVATIONS
+        if available:
+            p10 = float(retained_values.quantile(0.1))
+            p90 = float(retained_values.quantile(0.9))
+        else:
+            p10 = p90 = None
+
+        def tail_rates(values):
+            if not available:
+                return {
+                    "below_p10_count": None,
+                    "below_p10_fraction": None,
+                    "above_p90_count": None,
+                    "above_p90_fraction": None,
+                }
+            below_count = int((values < p10).sum())
+            above_count = int((values > p90).sum())
+            return {
+                "below_p10_count": below_count,
+                "below_p10_fraction": (
+                    round(below_count / len(values), 6) if len(values) else None
+                ),
+                "above_p90_count": above_count,
+                "above_p90_fraction": (
+                    round(above_count / len(values), 6) if len(values) else None
+                ),
+            }
+
+        strata.append(
+            {
+                "station_name": (
+                    str(station_name) if pd.notna(station_name) else None
+                ),
+                "month": int(month),
+                "status": "available" if available else "unavailable",
+                "retained_reference_count": int(len(retained_values)),
+                "excluded_observation_count": int(len(excluded_values)),
+                "retained_observation_count": int(len(retained_values)),
+                "reference_thresholds_mm": {
+                    "p10": p10,
+                    "p90": p90,
+                },
+                "excluded": tail_rates(excluded_values),
+                "retained": tail_rates(retained_values),
+            }
+        )
+
+    return {
+        "minimum_retained_reference_readings": MINIMUM_REFERENCE_OBSERVATIONS,
+        "tail_definition": (
+            "Below p10 and above p90 are strict comparisons to each "
+            "station-month's retained-reading thresholds."
+        ),
+        "interpretation": (
+            "Exploratory descriptive comparisons only; no significance test "
+            "is performed, and these results do not establish randomness or "
+            "characterize unobserved SWE."
+        ),
+        "strata": strata,
+    }
+
+
 def measure_selection_bias(
     monthly_dataset_path=DEFAULT_MONTHLY_DATASET_PATH,
     result_path=DEFAULT_RESULT_PATH,
@@ -139,6 +233,10 @@ def measure_selection_bias(
             "retained": _swe_support(retained),
             "excluded": _swe_support(excluded),
         },
+        "monthly_swe": _monthly_swe_selection_bias(
+            monthly_dataset_path,
+            retained,
+        ),
         "filter": {
             "minimum_SWE_observations": MINIMUM_OBSERVATIONS,
             "minimum_ENSO_observations": MINIMUM_OBSERVATIONS,

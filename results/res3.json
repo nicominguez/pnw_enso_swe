@@ -1,0 +1,9 @@
+{
+  "elevation_tertiles": {
+    "eligible_station_count": 288,
+    "cut_points_m": {
+      "lower": 1477.264,
+      "upper": 1880.616
+    }
+  }
+}

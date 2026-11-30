@@ -1,14 +1,46 @@
-```mermaid
-flowchart TD
-    A["001 - Fetch (O1)<br/>SNOTEL, NOAA PSL (the sources)"]
-    B["002 - Condensate and aggregate by month (O2)<br/>station-months -> station-winters"]
-    C["003 - Invalid rows (O2)<br/>drop any station with less than 5 SWE or ENSO"]
-    D["004 - Aggregate by binning (O2)<br/>stations -> Zone-elevation bands"]
-    E["005 - Condensate and aggregate by stations within cell (O2)"]
-    F["006 - Invalid cells (O2)<br/>add 'invalid' flag to any cell with less than 20 points"]
-    G["007 - Transform (O3)<br/>SWE -> log(1+SWE)"]
-    H["008 - HAC (O3)<br/>observe station/season progression and correlation per cell - choose HAC parameters"]
-    I["009 - Results (O3)<br/>back-transform and plot coefficient intervals"]
+# ENSO and SWE in the Pacific Northwest
 
-    A --> B --> C --> D --> E --> F --> G --> H --> I
+This project explores how seasonal ENSO (Niño 3.4) anomalies relate to SNOTEL peak snow water equivalent (SWE) across HUC-6 watersheds and station-elevation bands.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    S[Sources<br/>SNOTEL AWDB + NOAA PSL Niño 3.4]
+    S -->|O1| D1[DS1<br/>station-month data]
+    D1 -->|O2| D2[DS2<br/>station-season data]
+    D2 -->|O3| D3[DS3<br/>cell-season data]
+    D3 -->|O4| D4[Results<br/>coefficient estimates]
+```
+
+## Files
+
+| File | Description |
+| --- | --- |
+| [`data/ds1.csv`](data/ds1.csv) | Monthly station observations |
+| [`data/ds2.csv`](data/ds2.csv) | Station-season data |
+| [`data/ds3.csv`](data/ds3.csv) | Cell-season data |
+| [`data/coeff.csv`](data/coeff.csv) | Coefficient estimates and CI |
+| [`src/`](src/) | Pipeline and calculation scripts |
+| [`results/`](results/) | Calculation summaries |
+| [`paper/paper.pdf`](paper/paper.pdf) | Project report |
+
+Dataset: [ENSO and SWE by zone and elevation (PNW)](https://www.kaggle.com/datasets/nicomnguez/enso-and-swe-by-zone-and-elevation-pnw).
+
+## Running
+
+```bash
+pip install -r requirements.txt
+python src/o1/ds1.py
+python src/o1/calc/summarize_ds1.py
+python src/o2/ds2.py
+python src/o2/calc/measure_temporal_autocorrelation.py
+python src/o2/calc/measure_selection_bias.py
+python src/o3/ds3.py
+python -m src.o4.calc.measure_selection_bias
+python src/o4/calc/measure_homoscedasticity.py
+python src/o4/calc/measure_station_season_stability.py
+python src/o4/calc/measure_support_and_durbin_watson.py
+python src/o4/calc/measure_hac_parameters.py
+python src/o4/coeff.py
 ```

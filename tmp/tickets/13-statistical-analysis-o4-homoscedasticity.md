@@ -1,18 +1,18 @@
 # 13 - Test homoscedasticity before and after SWE transformation
 
 ## Category
-Statistical analysis - O3
+Statistical analysis - O4
 
 ## Plan step
-Statistical analysis step 7
+Statistical analysis step 7 (O4)
 
 ## Objective
 Test homoscedasticity of SWE in the raw and transformed scales.
 
 ## Implementation
-- Work under `src/o3/calc/`.
+- Work under `src/o4/calc/`.
 - Fit or evaluate the relevant SWE model checks before and after the selected transformation.
-- Preserve sufficient test inputs and reported statistics in `results/res3.json`.
+- Preserve sufficient test inputs and reported statistics in `results/res4.json`.
 
 ## Acceptance criteria
 - Before-transformation homoscedasticity results are reported.

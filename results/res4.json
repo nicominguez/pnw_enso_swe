@@ -1,0 +1,2585 @@
+{
+  "selection_bias": {
+    "before_filter": {
+      "row_count": 10963,
+      "station_count": 288,
+      "cell_season_count": 1920,
+      "pearson_r": -0.159585
+    },
+    "after_filter": {
+      "row_count": 10963,
+      "station_count": 288,
+      "cell_season_count": 1920,
+      "pearson_r": -0.159585
+    },
+    "support": {
+      "unit": "unique cell_id-season pairs",
+      "retained": {
+        "season_count": 1920,
+        "mean_SWE_mm": 561.977,
+        "median_SWE_mm": 508.317,
+        "min_SWE_mm": 7.62,
+        "max_SWE_mm": 2273.3
+      },
+      "excluded": {
+        "season_count": 0,
+        "mean_SWE_mm": null,
+        "median_SWE_mm": null,
+        "min_SWE_mm": null,
+        "max_SWE_mm": null
+      }
+    },
+    "filter": {
+      "minimum_cell_seasons": 20
+    },
+    "interpretation": "Pearson r and SWE support summarize unique cell-seasons; row and station counts describe the member station-season records. These comparisons are descriptive and show how the support filter changes observed SWE support and its correlation with ENSO."
+  },
+  "homoscedasticity": {
+    "test": "Koenker studentized Breusch-Pagan",
+    "statistic_name": "studentized LM statistic",
+    "null_hypothesis": "The OLS residual variance is constant conditional on ENSO_c and cell fixed effects.",
+    "model": "OLS with ENSO_c and cell fixed effects, fit separately to cell_SWE_c and log1pSWE_mm.",
+    "observation_unit": "unique cell_id-season pair",
+    "alpha": 0.05,
+    "p_value_convention": "The studentized Breusch-Pagan LM statistic is compared with a chi-square distribution using the auxiliary regression degrees of freedom.",
+    "serial_dependence_note": "These diagnostic p-values do not adjust for temporal dependence.",
+    "raw": {
+      "observation_count": 1920,
+      "statistic": 325.55736,
+      "p_value": 4.541948698055888e-45,
+      "auxiliary_degrees_of_freedom": 43,
+      "conclusion": "reject"
+    },
+    "log1p": {
+      "observation_count": 1920,
+      "statistic": 169.202377,
+      "p_value": 6.969006008698078e-17,
+      "auxiliary_degrees_of_freedom": 43,
+      "conclusion": "reject"
+    }
+  },
+  "station_snowiness_trend": {
+    "test": "OLS linear trend with HAC standard errors",
+    "statistic_name": "t",
+    "null_hypothesis": "The mean long-run SWE climatology of represented stations has no linear trend across seasons.",
+    "model": "Seasonal mean station climatology regressed on season year, with Newey-West HAC standard errors.",
+    "station_climatology_definition": "Mean SWE_mm across all observed station-seasons for each station.",
+    "seasonal_roster_metric": "Mean station climatology among stations represented in each season.",
+    "observation_unit": "season",
+    "station_count": 288,
+    "season_count": 45,
+    "alpha": 0.05,
+    "hac_max_lags": 3,
+    "p_value_convention": "Two-sided t-test of the linear trend slope using HAC standard errors and season_count - 2 residual degrees of freedom. Extremely small tail probabilities may underflow to 0.0.",
+    "slope_mm_per_year": 0.522231,
+    "standard_error_mm_per_year": 0.166422,
+    "statistic": 3.137986,
+    "degrees_of_freedom": 43,
+    "p_value": 0.003069184070380689,
+    "conclusion": "reject",
+    "interpretation": "Reject the no-trend hypothesis: the represented station set shifts toward snowier stations, at an estimated 0.522 mm/year in mean station climatological SWE. This changing composition may affect SWE support and the SWE~ENSO association; it does not measure a change in within-station SWE or the ENSO effect.",
+    "seasonal_roster_snowiness": [
+      {
+        "season": 1982,
+        "represented_station_count": 162,
+        "mean_station_climatology_mm": 512.085672
+      },
+      {
+        "season": 1983,
+        "represented_station_count": 173,
+        "mean_station_climatology_mm": 530.316065
+      },
+      {
+        "season": 1984,
+        "represented_station_count": 186,
+        "mean_station_climatology_mm": 553.390546
+      },
+      {
+        "season": 1985,
+        "represented_station_count": 194,
+        "mean_station_climatology_mm": 563.327254
+      },
+      {
+        "season": 1986,
+        "represented_station_count": 197,
+        "mean_station_climatology_mm": 564.092844
+      },
+      {
+        "season": 1987,
+        "represented_station_count": 200,
+        "mean_station_climatology_mm": 561.379833
+      },
+      {
+        "season": 1988,
+        "represented_station_count": 202,
+        "mean_station_climatology_mm": 558.657489
+      },
+      {
+        "season": 1989,
+        "represented_station_count": 205,
+        "mean_station_climatology_mm": 558.500131
+      },
+      {
+        "season": 1990,
+        "represented_station_count": 209,
+        "mean_station_climatology_mm": 558.489922
+      },
+      {
+        "season": 1991,
+        "represented_station_count": 212,
+        "mean_station_climatology_mm": 556.8735
+      },
+      {
+        "season": 1992,
+        "represented_station_count": 215,
+        "mean_station_climatology_mm": 553.769347
+      },
+      {
+        "season": 1993,
+        "represented_station_count": 216,
+        "mean_station_climatology_mm": 552.589388
+      },
+      {
+        "season": 1994,
+        "represented_station_count": 220,
+        "mean_station_climatology_mm": 551.692955
+      },
+      {
+        "season": 1995,
+        "represented_station_count": 223,
+        "mean_station_climatology_mm": 555.172148
+      },
+      {
+        "season": 1996,
+        "represented_station_count": 228,
+        "mean_station_climatology_mm": 559.253691
+      },
+      {
+        "season": 1997,
+        "represented_station_count": 228,
+        "mean_station_climatology_mm": 559.253691
+      },
+      {
+        "season": 1998,
+        "represented_station_count": 230,
+        "mean_station_climatology_mm": 555.56884
+      },
+      {
+        "season": 1999,
+        "represented_station_count": 234,
+        "mean_station_climatology_mm": 552.573036
+      },
+      {
+        "season": 2000,
+        "represented_station_count": 238,
+        "mean_station_climatology_mm": 553.438585
+      },
+      {
+        "season": 2001,
+        "represented_station_count": 241,
+        "mean_station_climatology_mm": 553.610088
+      },
+      {
+        "season": 2002,
+        "represented_station_count": 247,
+        "mean_station_climatology_mm": 547.931567
+      },
+      {
+        "season": 2003,
+        "represented_station_count": 248,
+        "mean_station_climatology_mm": 557.551175
+      },
+      {
+        "season": 2004,
+        "represented_station_count": 252,
+        "mean_station_climatology_mm": 551.111293
+      },
+      {
+        "season": 2005,
+        "represented_station_count": 252,
+        "mean_station_climatology_mm": 551.111293
+      },
+      {
+        "season": 2006,
+        "represented_station_count": 252,
+        "mean_station_climatology_mm": 551.111293
+      },
+      {
+        "season": 2007,
+        "represented_station_count": 257,
+        "mean_station_climatology_mm": 560.827882
+      },
+      {
+        "season": 2008,
+        "represented_station_count": 260,
+        "mean_station_climatology_mm": 561.321739
+      },
+      {
+        "season": 2009,
+        "represented_station_count": 263,
+        "mean_station_climatology_mm": 562.374647
+      },
+      {
+        "season": 2010,
+        "represented_station_count": 266,
+        "mean_station_climatology_mm": 570.913607
+      },
+      {
+        "season": 2011,
+        "represented_station_count": 270,
+        "mean_station_climatology_mm": 569.21485
+      },
+      {
+        "season": 2012,
+        "represented_station_count": 272,
+        "mean_station_climatology_mm": 569.84424
+      },
+      {
+        "season": 2013,
+        "represented_station_count": 272,
+        "mean_station_climatology_mm": 567.697914
+      },
+      {
+        "season": 2014,
+        "represented_station_count": 272,
+        "mean_station_climatology_mm": 562.523481
+      },
+      {
+        "season": 2015,
+        "represented_station_count": 277,
+        "mean_station_climatology_mm": 567.50857
+      },
+      {
+        "season": 2016,
+        "represented_station_count": 277,
+        "mean_station_climatology_mm": 567.50857
+      },
+      {
+        "season": 2017,
+        "represented_station_count": 277,
+        "mean_station_climatology_mm": 567.50857
+      },
+      {
+        "season": 2018,
+        "represented_station_count": 276,
+        "mean_station_climatology_mm": 566.48409
+      },
+      {
+        "season": 2019,
+        "represented_station_count": 276,
+        "mean_station_climatology_mm": 566.334636
+      },
+      {
+        "season": 2020,
+        "represented_station_count": 278,
+        "mean_station_climatology_mm": 567.935799
+      },
+      {
+        "season": 2021,
+        "represented_station_count": 279,
+        "mean_station_climatology_mm": 569.926199
+      },
+      {
+        "season": 2022,
+        "represented_station_count": 283,
+        "mean_station_climatology_mm": 566.206451
+      },
+      {
+        "season": 2023,
+        "represented_station_count": 284,
+        "mean_station_climatology_mm": 569.578056
+      },
+      {
+        "season": 2024,
+        "represented_station_count": 286,
+        "mean_station_climatology_mm": 565.549797
+      },
+      {
+        "season": 2025,
+        "represented_station_count": 286,
+        "mean_station_climatology_mm": 568.262517
+      },
+      {
+        "season": 2026,
+        "represented_station_count": 288,
+        "mean_station_climatology_mm": 566.939233
+      }
+    ]
+  },
+  "support_and_durbin_watson": {
+    "before_condensation": {
+      "row_count": 10963,
+      "station_count": 288,
+      "season_count": 45,
+      "point_kind": "station_season"
+    },
+    "after_condensation": {
+      "row_count": 10963,
+      "station_count": 288,
+      "season_count": 45,
+      "point_kind": "station_season",
+      "point_count": 1920,
+      "cell_count": 43,
+      "cell_season_count": 1920
+    },
+    "durbin_watson": {
+      "test": "Durbin-Watson",
+      "statistic_name": "Durbin-Watson statistic",
+      "model": "OLS of log1pSWE_mm on ENSO_c fit separately within each cell_id, with seasons ordered for the residual sequence.",
+      "observation_unit": "unique cell_id-season pair",
+      "by_cell": {
+        "170101_1": {
+          "observation_count": 45,
+          "statistic": 1.642213
+        },
+        "170101_2": {
+          "observation_count": 45,
+          "statistic": 2.054455
+        },
+        "170101_3": {
+          "observation_count": 45,
+          "statistic": 1.837838
+        },
+        "170102_1": {
+          "observation_count": 45,
+          "statistic": 1.846262
+        },
+        "170102_2": {
+          "observation_count": 45,
+          "statistic": 1.92134
+        },
+        "170102_3": {
+          "observation_count": 45,
+          "statistic": 1.595352
+        },
+        "170103_1": {
+          "observation_count": 45,
+          "statistic": 1.978274
+        },
+        "170103_2": {
+          "observation_count": 45,
+          "statistic": 1.737048
+        },
+        "170200_1": {
+          "observation_count": 45,
+          "statistic": 1.522757
+        },
+        "170200_2": {
+          "observation_count": 45,
+          "statistic": 1.325014
+        },
+        "170300_1": {
+          "observation_count": 45,
+          "statistic": 2.099861
+        },
+        "170300_2": {
+          "observation_count": 45,
+          "statistic": 1.865235
+        },
+        "170401_3": {
+          "observation_count": 45,
+          "statistic": 1.595705
+        },
+        "170402_2": {
+          "observation_count": 40,
+          "statistic": 1.692646
+        },
+        "170402_3": {
+          "observation_count": 45,
+          "statistic": 1.669244
+        },
+        "170501_1": {
+          "observation_count": 40,
+          "statistic": 1.922613
+        },
+        "170501_2": {
+          "observation_count": 45,
+          "statistic": 1.658862
+        },
+        "170501_3": {
+          "observation_count": 45,
+          "statistic": 1.768719
+        },
+        "170502_2": {
+          "observation_count": 45,
+          "statistic": 2.07042
+        },
+        "170601_1": {
+          "observation_count": 45,
+          "statistic": 1.36715
+        },
+        "170601_2": {
+          "observation_count": 45,
+          "statistic": 2.023752
+        },
+        "170601_3": {
+          "observation_count": 45,
+          "statistic": 1.95679
+        },
+        "170602_2": {
+          "observation_count": 45,
+          "statistic": 1.832383
+        },
+        "170602_3": {
+          "observation_count": 45,
+          "statistic": 1.807191
+        },
+        "170603_1": {
+          "observation_count": 42,
+          "statistic": 1.590128
+        },
+        "170603_2": {
+          "observation_count": 44,
+          "statistic": 2.180798
+        },
+        "170603_3": {
+          "observation_count": 45,
+          "statistic": 1.942874
+        },
+        "170701_1": {
+          "observation_count": 45,
+          "statistic": 1.969734
+        },
+        "170701_2": {
+          "observation_count": 45,
+          "statistic": 1.982376
+        },
+        "170702_2": {
+          "observation_count": 45,
+          "statistic": 1.789526
+        },
+        "170703_1": {
+          "observation_count": 45,
+          "statistic": 1.768528
+        },
+        "170703_2": {
+          "observation_count": 45,
+          "statistic": 1.863832
+        },
+        "170800_1": {
+          "observation_count": 45,
+          "statistic": 2.054128
+        },
+        "170800_2": {
+          "observation_count": 45,
+          "statistic": 1.89568
+        },
+        "170900_1": {
+          "observation_count": 45,
+          "statistic": 1.939267
+        },
+        "170900_2": {
+          "observation_count": 45,
+          "statistic": 1.93045
+        },
+        "171003_1": {
+          "observation_count": 45,
+          "statistic": 1.635505
+        },
+        "171003_2": {
+          "observation_count": 45,
+          "statistic": 1.722937
+        },
+        "171100_1": {
+          "observation_count": 45,
+          "statistic": 1.834566
+        },
+        "171100_2": {
+          "observation_count": 45,
+          "statistic": 1.90089
+        },
+        "171100_3": {
+          "observation_count": 44,
+          "statistic": 1.631087
+        },
+        "171200_2": {
+          "observation_count": 45,
+          "statistic": 1.578694
+        },
+        "171200_3": {
+          "observation_count": 45,
+          "statistic": 1.872214
+        }
+      }
+    },
+    "interpretation": "The per-cell Durbin-Watson statistics describe temporal residual dependence after adjusting for ENSO_c. They support one model per cell and justify the temporal HAC settings for subsequent fits without introducing an unspecified spatial term."
+  },
+  "hac_parameters": {
+    "test": "OLS with Newey-West HAC standard errors",
+    "kernel": "Bartlett (Newey-West)",
+    "lag_rule": "floor(4 * (T / 100) ** (2 / 9))",
+    "lag_convention": "The maximum lag for each cell is computed from that cell's contiguous observation count T.",
+    "small_sample_correction": true,
+    "reference_distribution": "normal",
+    "model": "OLS of log1pSWE_mm on ENSO_c and centered season year, fit separately per cell",
+    "observation_unit": "unique cell_id-season pair",
+    "calendar_support": "Only consecutive, equally-spaced winter seasons are used; calendar gaps are rejected rather than compressed.",
+    "retransformation_note": "Duan's nonparametric smearing estimator corrects retransformation bias when estimating conditional arithmetic mean SWE from log1p predictions. It is not a finite-sample guarantee of exact unbiasedness. The naive inverse prediction is reported for comparison and is not interpreted as that mean.",
+    "by_cell": {
+      "170101_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.610366,
+          "ENSO_c": -0.0797,
+          "centered_season_year": -0.007776
+        },
+        "hac_standard_errors": {
+          "const": 0.034508,
+          "ENSO_c": 0.03061,
+          "centered_season_year": 0.002815
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.542732,
+            5.678
+          ],
+          "ENSO_c": [
+            -0.139694,
+            -0.019706
+          ],
+          "centered_season_year": [
+            -0.013293,
+            -0.002259
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -7.660668,
+          "normal_confidence_interval_percent": [
+            -13.03757,
+            -1.951311
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.028101,
+          "naive_inverse_prediction_mm": 272.244284,
+          "smearing_adjusted_mean_prediction_mm": 279.922806
+        },
+        "r_squared": 0.214432,
+        "interpretation": "One OLS model was fitted within cell 170101_1; the ENSO_c HAC-adjusted slope is -0.079700 on the log1p SWE scale."
+      },
+      "170101_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.570325,
+          "ENSO_c": -0.078286,
+          "centered_season_year": 0.001561
+        },
+        "hac_standard_errors": {
+          "const": 0.029755,
+          "ENSO_c": 0.028669,
+          "centered_season_year": 0.002303
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.512007,
+            6.628643
+          ],
+          "ENSO_c": [
+            -0.134476,
+            -0.022096
+          ],
+          "centered_season_year": [
+            -0.002953,
+            0.006074
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -7.530008,
+          "normal_confidence_interval_percent": [
+            -12.582614,
+            -2.185367
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.026164,
+          "naive_inverse_prediction_mm": 712.601646,
+          "smearing_adjusted_mean_prediction_mm": 731.272165
+        },
+        "r_squared": 0.114349,
+        "interpretation": "One OLS model was fitted within cell 170101_2; the ENSO_c HAC-adjusted slope is -0.078286 on the log1p SWE scale."
+      },
+      "170101_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.422078,
+          "ENSO_c": -0.054869,
+          "centered_season_year": -0.000604
+        },
+        "hac_standard_errors": {
+          "const": 0.035633,
+          "ENSO_c": 0.039642,
+          "centered_season_year": 0.002473
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.352238,
+            6.491918
+          ],
+          "ENSO_c": [
+            -0.132567,
+            0.022828
+          ],
+          "centered_season_year": [
+            -0.005452,
+            0.004244
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -5.339085,
+          "normal_confidence_interval_percent": [
+            -12.415575,
+            2.309055
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.030915,
+          "naive_inverse_prediction_mm": 614.280439,
+          "smearing_adjusted_mean_prediction_mm": 633.301542
+        },
+        "r_squared": 0.047528,
+        "interpretation": "One OLS model was fitted within cell 170101_3; the ENSO_c HAC-adjusted slope is -0.054869 on the log1p SWE scale."
+      },
+      "170102_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.578008,
+          "ENSO_c": -0.119508,
+          "centered_season_year": -0.004578
+        },
+        "hac_standard_errors": {
+          "const": 0.035049,
+          "ENSO_c": 0.02593,
+          "centered_season_year": 0.002749
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.509313,
+            5.646702
+          ],
+          "ENSO_c": [
+            -0.17033,
+            -0.068685
+          ],
+          "centered_season_year": [
+            -0.009966,
+            0.000811
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -11.264309,
+          "normal_confidence_interval_percent": [
+            -15.661355,
+            -6.637928
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.028584,
+          "naive_inverse_prediction_mm": 263.544025,
+          "smearing_adjusted_mean_prediction_mm": 271.105682
+        },
+        "r_squared": 0.233467,
+        "interpretation": "One OLS model was fitted within cell 170102_1; the ENSO_c HAC-adjusted slope is -0.119508 on the log1p SWE scale."
+      },
+      "170102_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.401601,
+          "ENSO_c": -0.080272,
+          "centered_season_year": -0.004646
+        },
+        "hac_standard_errors": {
+          "const": 0.026554,
+          "ENSO_c": 0.026809,
+          "centered_season_year": 0.002066
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.349556,
+            6.453646
+          ],
+          "ENSO_c": [
+            -0.132816,
+            -0.027728
+          ],
+          "centered_season_year": [
+            -0.008695,
+            -0.000597
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -7.713471,
+          "normal_confidence_interval_percent": [
+            -12.437381,
+            -2.734711
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.019723,
+          "naive_inverse_prediction_mm": 601.809314,
+          "smearing_adjusted_mean_prediction_mm": 613.698736
+        },
+        "r_squared": 0.19813,
+        "interpretation": "One OLS model was fitted within cell 170102_2; the ENSO_c HAC-adjusted slope is -0.080272 on the log1p SWE scale."
+      },
+      "170102_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.331141,
+          "ENSO_c": -0.080687,
+          "centered_season_year": 0.001129
+        },
+        "hac_standard_errors": {
+          "const": 0.028397,
+          "ENSO_c": 0.023572,
+          "centered_season_year": 0.002216
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.275483,
+            6.386798
+          ],
+          "ENSO_c": [
+            -0.126887,
+            -0.034487
+          ],
+          "centered_season_year": [
+            -0.003214,
+            0.005472
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -7.751762,
+          "normal_confidence_interval_percent": [
+            -11.91668,
+            -3.38991
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.015621,
+          "naive_inverse_prediction_mm": 560.797058,
+          "smearing_adjusted_mean_prediction_mm": 569.572803
+        },
+        "r_squared": 0.187126,
+        "interpretation": "One OLS model was fitted within cell 170102_3; the ENSO_c HAC-adjusted slope is -0.080687 on the log1p SWE scale."
+      },
+      "170103_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.924563,
+          "ENSO_c": -0.162018,
+          "centered_season_year": 0.004578
+        },
+        "hac_standard_errors": {
+          "const": 0.048148,
+          "ENSO_c": 0.037647,
+          "centered_season_year": 0.004022
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.830194,
+            6.018932
+          ],
+          "ENSO_c": [
+            -0.235804,
+            -0.088233
+          ],
+          "centered_season_year": [
+            -0.003304,
+            0.012461
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -14.95741,
+          "normal_confidence_interval_percent": [
+            -21.006451,
+            -8.445247
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.050363,
+          "naive_inverse_prediction_mm": 373.114812,
+          "smearing_adjusted_mean_prediction_mm": 391.956515
+        },
+        "r_squared": 0.227513,
+        "interpretation": "One OLS model was fitted within cell 170103_1; the ENSO_c HAC-adjusted slope is -0.162018 on the log1p SWE scale."
+      },
+      "170103_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.533042,
+          "ENSO_c": -0.097748,
+          "centered_season_year": -0.010349
+        },
+        "hac_standard_errors": {
+          "const": 0.030569,
+          "ENSO_c": 0.032411,
+          "centered_season_year": 0.002639
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.473127,
+            6.592956
+          ],
+          "ENSO_c": [
+            -0.161272,
+            -0.034224
+          ],
+          "centered_season_year": [
+            -0.015521,
+            -0.005178
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -9.312259,
+          "normal_confidence_interval_percent": [
+            -14.893945,
+            -3.364498
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.027299,
+          "naive_inverse_prediction_mm": 686.486108,
+          "smearing_adjusted_mean_prediction_mm": 705.254026
+        },
+        "r_squared": 0.321104,
+        "interpretation": "One OLS model was fitted within cell 170103_2; the ENSO_c HAC-adjusted slope is -0.097748 on the log1p SWE scale."
+      },
+      "170200_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.137657,
+          "ENSO_c": -0.047206,
+          "centered_season_year": -0.009548
+        },
+        "hac_standard_errors": {
+          "const": 0.039057,
+          "ENSO_c": 0.030107,
+          "centered_season_year": 0.002617
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.061106,
+            6.214207
+          ],
+          "ENSO_c": [
+            -0.106215,
+            0.011803
+          ],
+          "centered_season_year": [
+            -0.014677,
+            -0.004419
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -4.610912,
+          "normal_confidence_interval_percent": [
+            -10.076871,
+            1.187293
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.034028,
+          "naive_inverse_prediction_mm": 461.967481,
+          "smearing_adjusted_mean_prediction_mm": 477.721439
+        },
+        "r_squared": 0.1887,
+        "interpretation": "One OLS model was fitted within cell 170200_1; the ENSO_c HAC-adjusted slope is -0.047206 on the log1p SWE scale."
+      },
+      "170200_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.47751,
+          "ENSO_c": -0.042769,
+          "centered_season_year": -0.01112
+        },
+        "hac_standard_errors": {
+          "const": 0.035402,
+          "ENSO_c": 0.02371,
+          "centered_season_year": 0.002849
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.408124,
+            6.546895
+          ],
+          "ENSO_c": [
+            -0.08924,
+            0.003702
+          ],
+          "centered_season_year": [
+            -0.016704,
+            -0.005536
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -4.186731,
+          "normal_confidence_interval_percent": [
+            -8.537396,
+            0.370886
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.03216,
+          "naive_inverse_prediction_mm": 649.349249,
+          "smearing_adjusted_mean_prediction_mm": 670.264212
+        },
+        "r_squared": 0.249151,
+        "interpretation": "One OLS model was fitted within cell 170200_2; the ENSO_c HAC-adjusted slope is -0.042769 on the log1p SWE scale."
+      },
+      "170300_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.497761,
+          "ENSO_c": -0.09479,
+          "centered_season_year": -0.005271
+        },
+        "hac_standard_errors": {
+          "const": 0.041437,
+          "ENSO_c": 0.031748,
+          "centered_season_year": 0.002501
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.416545,
+            6.578976
+          ],
+          "ENSO_c": [
+            -0.157014,
+            -0.032565
+          ],
+          "centered_season_year": [
+            -0.010172,
+            -0.00037
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -9.043608,
+          "normal_confidence_interval_percent": [
+            -14.530791,
+            -3.204047
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.047167,
+          "naive_inverse_prediction_mm": 662.653999,
+          "smearing_adjusted_mean_prediction_mm": 693.956876
+        },
+        "r_squared": 0.113236,
+        "interpretation": "One OLS model was fitted within cell 170300_1; the ENSO_c HAC-adjusted slope is -0.094790 on the log1p SWE scale."
+      },
+      "170300_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.70353,
+          "ENSO_c": -0.05511,
+          "centered_season_year": -0.00624
+        },
+        "hac_standard_errors": {
+          "const": 0.039582,
+          "ENSO_c": 0.030064,
+          "centered_season_year": 0.00281
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.62595,
+            6.781109
+          ],
+          "ENSO_c": [
+            -0.114034,
+            0.003814
+          ],
+          "centered_season_year": [
+            -0.011747,
+            -0.000734
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -5.361896,
+          "normal_confidence_interval_percent": [
+            -10.777238,
+            0.382128
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.04131,
+          "naive_inverse_prediction_mm": 814.278349,
+          "smearing_adjusted_mean_prediction_mm": 847.957525
+        },
+        "r_squared": 0.093679,
+        "interpretation": "One OLS model was fitted within cell 170300_2; the ENSO_c HAC-adjusted slope is -0.055110 on the log1p SWE scale."
+      },
+      "170401_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.230141,
+          "ENSO_c": -0.071925,
+          "centered_season_year": -0.003558
+        },
+        "hac_standard_errors": {
+          "const": 0.040884,
+          "ENSO_c": 0.037416,
+          "centered_season_year": 0.003023
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.15001,
+            6.310273
+          ],
+          "ENSO_c": [
+            -0.145259,
+            0.001409
+          ],
+          "centered_season_year": [
+            -0.009483,
+            0.002366
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -6.939931,
+          "normal_confidence_interval_percent": [
+            -13.520172,
+            0.140999
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.027892,
+          "naive_inverse_prediction_mm": 506.827142,
+          "smearing_adjusted_mean_prediction_mm": 520.991452
+        },
+        "r_squared": 0.113541,
+        "interpretation": "One OLS model was fitted within cell 170401_3; the ENSO_c HAC-adjusted slope is -0.071925 on the log1p SWE scale."
+      },
+      "170402_2": {
+        "observation_count": 40,
+        "first_season": 1987,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.52365,
+          "ENSO_c": -0.074874,
+          "centered_season_year": 0.000426
+        },
+        "hac_standard_errors": {
+          "const": 0.071487,
+          "ENSO_c": 0.055957,
+          "centered_season_year": 0.007416
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.383538,
+            5.663761
+          ],
+          "ENSO_c": [
+            -0.184549,
+            0.0348
+          ],
+          "centered_season_year": [
+            -0.01411,
+            0.014962
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -7.213961,
+          "normal_confidence_interval_percent": [
+            -16.85208,
+            3.541261
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.094969,
+          "naive_inverse_prediction_mm": 249.547756,
+          "smearing_adjusted_mean_prediction_mm": 273.341964
+        },
+        "r_squared": 0.026191,
+        "interpretation": "One OLS model was fitted within cell 170402_2; the ENSO_c HAC-adjusted slope is -0.074874 on the log1p SWE scale."
+      },
+      "170402_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.036854,
+          "ENSO_c": -0.047536,
+          "centered_season_year": -0.001819
+        },
+        "hac_standard_errors": {
+          "const": 0.046509,
+          "ENSO_c": 0.041635,
+          "centered_season_year": 0.004007
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.945698,
+            6.12801
+          ],
+          "ENSO_c": [
+            -0.129139,
+            0.034068
+          ],
+          "centered_season_year": [
+            -0.009672,
+            0.006034
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -4.642386,
+          "normal_confidence_interval_percent": [
+            -12.11482,
+            3.465496
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.036224,
+          "naive_inverse_prediction_mm": 417.574048,
+          "smearing_adjusted_mean_prediction_mm": 432.736548
+        },
+        "r_squared": 0.036872,
+        "interpretation": "One OLS model was fitted within cell 170402_3; the ENSO_c HAC-adjusted slope is -0.047536 on the log1p SWE scale."
+      },
+      "170501_1": {
+        "observation_count": 40,
+        "first_season": 1987,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 4.770843,
+          "ENSO_c": -0.115657,
+          "centered_season_year": 0.003143
+        },
+        "hac_standard_errors": {
+          "const": 0.072576,
+          "ENSO_c": 0.089707,
+          "centered_season_year": 0.008269
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            4.628596,
+            4.91309
+          ],
+          "ENSO_c": [
+            -0.29148,
+            0.060166
+          ],
+          "centered_season_year": [
+            -0.013065,
+            0.01935
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -10.921929,
+          "normal_confidence_interval_percent": [
+            -25.284304,
+            6.201283
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.124348,
+          "naive_inverse_prediction_mm": 117.018732,
+          "smearing_adjusted_mean_prediction_mm": 131.694068
+        },
+        "r_squared": 0.046561,
+        "interpretation": "One OLS model was fitted within cell 170501_1; the ENSO_c HAC-adjusted slope is -0.115657 on the log1p SWE scale."
+      },
+      "170501_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.845684,
+          "ENSO_c": -0.058098,
+          "centered_season_year": -0.011159
+        },
+        "hac_standard_errors": {
+          "const": 0.052174,
+          "ENSO_c": 0.04577,
+          "centered_season_year": 0.004618
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.743424,
+            5.947943
+          ],
+          "ENSO_c": [
+            -0.147806,
+            0.03161
+          ],
+          "centered_season_year": [
+            -0.02021,
+            -0.002108
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -5.644253,
+          "normal_confidence_interval_percent": [
+            -13.740156,
+            3.21149
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.055243,
+          "naive_inverse_prediction_mm": 344.738841,
+          "smearing_adjusted_mean_prediction_mm": 363.838405
+        },
+        "r_squared": 0.172165,
+        "interpretation": "One OLS model was fitted within cell 170501_2; the ENSO_c HAC-adjusted slope is -0.058098 on the log1p SWE scale."
+      },
+      "170501_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.217169,
+          "ENSO_c": -0.048238,
+          "centered_season_year": -0.004968
+        },
+        "hac_standard_errors": {
+          "const": 0.043325,
+          "ENSO_c": 0.041449,
+          "centered_season_year": 0.003901
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.132253,
+            6.302084
+          ],
+          "ENSO_c": [
+            -0.129477,
+            0.033001
+          ],
+          "centered_season_year": [
+            -0.012615,
+            0.002678
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -4.709303,
+          "normal_confidence_interval_percent": [
+            -12.144521,
+            3.355157
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.037665,
+          "naive_inverse_prediction_mm": 500.281867,
+          "smearing_adjusted_mean_prediction_mm": 519.162445
+        },
+        "r_squared": 0.074794,
+        "interpretation": "One OLS model was fitted within cell 170501_3; the ENSO_c HAC-adjusted slope is -0.048238 on the log1p SWE scale."
+      },
+      "170502_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.98497,
+          "ENSO_c": -0.065398,
+          "centered_season_year": -0.006828
+        },
+        "hac_standard_errors": {
+          "const": 0.041252,
+          "ENSO_c": 0.041096,
+          "centered_season_year": 0.003626
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.904118,
+            6.065823
+          ],
+          "ENSO_c": [
+            -0.145944,
+            0.015148
+          ],
+          "centered_season_year": [
+            -0.013935,
+            0.000278
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -6.330542,
+          "normal_confidence_interval_percent": [
+            -13.57939,
+            1.526331
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.04442,
+          "naive_inverse_prediction_mm": 396.410758,
+          "smearing_adjusted_mean_prediction_mm": 414.0639
+        },
+        "r_squared": 0.112773,
+        "interpretation": "One OLS model was fitted within cell 170502_2; the ENSO_c HAC-adjusted slope is -0.065398 on the log1p SWE scale."
+      },
+      "170601_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 4.456001,
+          "ENSO_c": -0.219205,
+          "centered_season_year": -0.027267
+        },
+        "hac_standard_errors": {
+          "const": 0.099935,
+          "ENSO_c": 0.089584,
+          "centered_season_year": 0.00683
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            4.260132,
+            4.651871
+          ],
+          "ENSO_c": [
+            -0.394786,
+            -0.043624
+          ],
+          "centered_season_year": [
+            -0.040654,
+            -0.01388
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -19.684295,
+          "normal_confidence_interval_percent": [
+            -32.617578,
+            -4.268616
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.169065,
+          "naive_inverse_prediction_mm": 85.142367,
+          "smearing_adjusted_mean_prediction_mm": 99.706041
+        },
+        "r_squared": 0.314757,
+        "interpretation": "One OLS model was fitted within cell 170601_1; the ENSO_c HAC-adjusted slope is -0.219205 on the log1p SWE scale."
+      },
+      "170601_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.091948,
+          "ENSO_c": -0.085399,
+          "centered_season_year": -0.005499
+        },
+        "hac_standard_errors": {
+          "const": 0.038005,
+          "ENSO_c": 0.039729,
+          "centered_season_year": 0.003341
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.01746,
+            6.166436
+          ],
+          "ENSO_c": [
+            -0.163267,
+            -0.007531
+          ],
+          "centered_season_year": [
+            -0.012047,
+            0.001049
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -8.185413,
+          "normal_confidence_interval_percent": [
+            -15.063562,
+            -0.750271
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.036314,
+          "naive_inverse_prediction_mm": 441.28209,
+          "smearing_adjusted_mean_prediction_mm": 457.342987
+        },
+        "r_squared": 0.133127,
+        "interpretation": "One OLS model was fitted within cell 170601_2; the ENSO_c HAC-adjusted slope is -0.085399 on the log1p SWE scale."
+      },
+      "170601_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.181933,
+          "ENSO_c": -0.06272,
+          "centered_season_year": -0.007397
+        },
+        "hac_standard_errors": {
+          "const": 0.029837,
+          "ENSO_c": 0.028043,
+          "centered_season_year": 0.002056
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.123453,
+            6.240413
+          ],
+          "ENSO_c": [
+            -0.117684,
+            -0.007756
+          ],
+          "centered_season_year": [
+            -0.011427,
+            -0.003367
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -6.079359,
+          "normal_confidence_interval_percent": [
+            -11.102308,
+            -0.7726
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.024059,
+          "naive_inverse_prediction_mm": 482.926529,
+          "smearing_adjusted_mean_prediction_mm": 494.569526
+        },
+        "r_squared": 0.205829,
+        "interpretation": "One OLS model was fitted within cell 170601_3; the ENSO_c HAC-adjusted slope is -0.062720 on the log1p SWE scale."
+      },
+      "170602_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.017283,
+          "ENSO_c": -0.071029,
+          "centered_season_year": -0.004422
+        },
+        "hac_standard_errors": {
+          "const": 0.037591,
+          "ENSO_c": 0.036895,
+          "centered_season_year": 0.003204
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.943606,
+            6.09096
+          ],
+          "ENSO_c": [
+            -0.143343,
+            0.001284
+          ],
+          "centered_season_year": [
+            -0.010702,
+            0.001859
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -6.856512,
+          "normal_confidence_interval_percent": [
+            -13.354318,
+            0.128482
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.029545,
+          "naive_inverse_prediction_mm": 409.461865,
+          "smearing_adjusted_mean_prediction_mm": 421.589034
+        },
+        "r_squared": 0.117786,
+        "interpretation": "One OLS model was fitted within cell 170602_2; the ENSO_c HAC-adjusted slope is -0.071029 on the log1p SWE scale."
+      },
+      "170602_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.334465,
+          "ENSO_c": -0.057951,
+          "centered_season_year": -0.003596
+        },
+        "hac_standard_errors": {
+          "const": 0.039613,
+          "ENSO_c": 0.03513,
+          "centered_season_year": 0.003292
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.256825,
+            6.412104
+          ],
+          "ENSO_c": [
+            -0.126806,
+            0.010903
+          ],
+          "centered_season_year": [
+            -0.010048,
+            0.002856
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -5.630381,
+          "normal_confidence_interval_percent": [
+            -11.909545,
+            1.096265
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.029531,
+          "naive_inverse_prediction_mm": 562.667522,
+          "smearing_adjusted_mean_prediction_mm": 579.313085
+        },
+        "r_squared": 0.081837,
+        "interpretation": "One OLS model was fitted within cell 170602_3; the ENSO_c HAC-adjusted slope is -0.057951 on the log1p SWE scale."
+      },
+      "170603_1": {
+        "observation_count": 42,
+        "first_season": 1985,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.197101,
+          "ENSO_c": -0.196928,
+          "centered_season_year": -0.0158
+        },
+        "hac_standard_errors": {
+          "const": 0.046489,
+          "ENSO_c": 0.038708,
+          "centered_season_year": 0.003927
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.105984,
+            6.288218
+          ],
+          "ENSO_c": [
+            -0.272794,
+            -0.121063
+          ],
+          "centered_season_year": [
+            -0.023497,
+            -0.008103
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -17.875024,
+          "normal_confidence_interval_percent": [
+            -23.875041,
+            -11.402186
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.051045,
+          "naive_inverse_prediction_mm": 490.322626,
+          "smearing_adjusted_mean_prediction_mm": 515.40239
+        },
+        "r_squared": 0.40413,
+        "interpretation": "One OLS model was fitted within cell 170603_1; the ENSO_c HAC-adjusted slope is -0.196928 on the log1p SWE scale."
+      },
+      "170603_2": {
+        "observation_count": 44,
+        "first_season": 1983,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.909854,
+          "ENSO_c": -0.084702,
+          "centered_season_year": -0.003253
+        },
+        "hac_standard_errors": {
+          "const": 0.028364,
+          "ENSO_c": 0.039249,
+          "centered_season_year": 0.002452
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.854261,
+            6.965447
+          ],
+          "ENSO_c": [
+            -0.161628,
+            -0.007777
+          ],
+          "centered_season_year": [
+            -0.008058,
+            0.001553
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -8.121396,
+          "normal_confidence_interval_percent": [
+            -14.924237,
+            -0.774684
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.025657,
+          "naive_inverse_prediction_mm": 1001.100524,
+          "smearing_adjusted_mean_prediction_mm": 1026.811772
+        },
+        "r_squared": 0.150086,
+        "interpretation": "One OLS model was fitted within cell 170603_2; the ENSO_c HAC-adjusted slope is -0.084702 on the log1p SWE scale."
+      },
+      "170603_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.693919,
+          "ENSO_c": -0.122166,
+          "centered_season_year": 0.000414
+        },
+        "hac_standard_errors": {
+          "const": 0.027015,
+          "ENSO_c": 0.025861,
+          "centered_season_year": 0.002
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.64097,
+            6.746867
+          ],
+          "ENSO_c": [
+            -0.172852,
+            -0.07148
+          ],
+          "centered_season_year": [
+            -0.003506,
+            0.004335
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -11.499855,
+          "normal_confidence_interval_percent": [
+            -15.873789,
+            -6.89851
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.018743,
+          "naive_inverse_prediction_mm": 806.480173,
+          "smearing_adjusted_mean_prediction_mm": 821.614609
+        },
+        "r_squared": 0.297463,
+        "interpretation": "One OLS model was fitted within cell 170603_3; the ENSO_c HAC-adjusted slope is -0.122166 on the log1p SWE scale."
+      },
+      "170701_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.080534,
+          "ENSO_c": -0.189531,
+          "centered_season_year": -0.010665
+        },
+        "hac_standard_errors": {
+          "const": 0.059032,
+          "ENSO_c": 0.058428,
+          "centered_season_year": 0.004342
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.964834,
+            6.196234
+          ],
+          "ENSO_c": [
+            -0.304049,
+            -0.075014
+          ],
+          "centered_season_year": [
+            -0.019175,
+            -0.002155
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -17.265293,
+          "normal_confidence_interval_percent": [
+            -26.217529,
+            -7.22695
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.084113,
+          "naive_inverse_prediction_mm": 436.262662,
+          "smearing_adjusted_mean_prediction_mm": 473.041983
+        },
+        "r_squared": 0.205966,
+        "interpretation": "One OLS model was fitted within cell 170701_1; the ENSO_c HAC-adjusted slope is -0.189531 on the log1p SWE scale."
+      },
+      "170701_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.313916,
+          "ENSO_c": -0.113902,
+          "centered_season_year": 0.00106
+        },
+        "hac_standard_errors": {
+          "const": 0.050202,
+          "ENSO_c": 0.043237,
+          "centered_season_year": 0.003574
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.215522,
+            6.41231
+          ],
+          "ENSO_c": [
+            -0.198645,
+            -0.029159
+          ],
+          "centered_season_year": [
+            -0.005946,
+            0.008066
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -10.76546,
+          "normal_confidence_interval_percent": [
+            -18.015911,
+            -2.873798
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.053628,
+          "naive_inverse_prediction_mm": 551.20305,
+          "smearing_adjusted_mean_prediction_mm": 580.816332
+        },
+        "r_squared": 0.105475,
+        "interpretation": "One OLS model was fitted within cell 170701_2; the ENSO_c HAC-adjusted slope is -0.113902 on the log1p SWE scale."
+      },
+      "170702_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.61442,
+          "ENSO_c": -0.067383,
+          "centered_season_year": -0.00745
+        },
+        "hac_standard_errors": {
+          "const": 0.060753,
+          "ENSO_c": 0.050017,
+          "centered_season_year": 0.005782
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.495346,
+            5.733493
+          ],
+          "ENSO_c": [
+            -0.165414,
+            0.030648
+          ],
+          "centered_season_year": [
+            -0.018784,
+            0.003883
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -6.516291,
+          "normal_confidence_interval_percent": [
+            -15.245725,
+            3.112248
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.071249,
+          "naive_inverse_prediction_mm": 273.3541,
+          "smearing_adjusted_mean_prediction_mm": 292.901603
+        },
+        "r_squared": 0.081294,
+        "interpretation": "One OLS model was fitted within cell 170702_2; the ENSO_c HAC-adjusted slope is -0.067383 on the log1p SWE scale."
+      },
+      "170703_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.538745,
+          "ENSO_c": -0.256714,
+          "centered_season_year": -0.015945
+        },
+        "hac_standard_errors": {
+          "const": 0.087887,
+          "ENSO_c": 0.102394,
+          "centered_season_year": 0.0067
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.36649,
+            5.710999
+          ],
+          "ENSO_c": [
+            -0.457401,
+            -0.056026
+          ],
+          "centered_season_year": [
+            -0.029076,
+            -0.002814
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -22.641057,
+          "normal_confidence_interval_percent": [
+            -36.707351,
+            -5.448545
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.173102,
+          "naive_inverse_prediction_mm": 253.358552,
+          "smearing_adjusted_mean_prediction_mm": 297.388559
+        },
+        "r_squared": 0.204228,
+        "interpretation": "One OLS model was fitted within cell 170703_1; the ENSO_c HAC-adjusted slope is -0.256714 on the log1p SWE scale."
+      },
+      "170703_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.2127,
+          "ENSO_c": -0.086481,
+          "centered_season_year": -0.007621
+        },
+        "hac_standard_errors": {
+          "const": 0.054969,
+          "ENSO_c": 0.043915,
+          "centered_season_year": 0.004543
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.104964,
+            6.320437
+          ],
+          "ENSO_c": [
+            -0.172553,
+            -0.000408
+          ],
+          "centered_season_year": [
+            -0.016525,
+            0.001283
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -8.284703,
+          "normal_confidence_interval_percent": [
+            -15.848631,
+            -0.040792
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.06715,
+          "naive_inverse_prediction_mm": 498.047075,
+          "smearing_adjusted_mean_prediction_mm": 531.557873
+        },
+        "r_squared": 0.100409,
+        "interpretation": "One OLS model was fitted within cell 170703_2; the ENSO_c HAC-adjusted slope is -0.086481 on the log1p SWE scale."
+      },
+      "170800_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.542736,
+          "ENSO_c": -0.191376,
+          "centered_season_year": -0.004019
+        },
+        "hac_standard_errors": {
+          "const": 0.055966,
+          "ENSO_c": 0.052979,
+          "centered_season_year": 0.004159
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.433045,
+            6.652427
+          ],
+          "ENSO_c": [
+            -0.295214,
+            -0.087538
+          ],
+          "centered_season_year": [
+            -0.012169,
+            0.004132
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -17.417798,
+          "normal_confidence_interval_percent": [
+            -25.562773,
+            -8.381594
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.084311,
+          "naive_inverse_prediction_mm": 693.183281,
+          "smearing_adjusted_mean_prediction_mm": 751.710469
+        },
+        "r_squared": 0.162006,
+        "interpretation": "One OLS model was fitted within cell 170800_1; the ENSO_c HAC-adjusted slope is -0.191376 on the log1p SWE scale."
+      },
+      "170800_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 7.200389,
+          "ENSO_c": -0.118438,
+          "centered_season_year": -0.012048
+        },
+        "hac_standard_errors": {
+          "const": 0.035377,
+          "ENSO_c": 0.03293,
+          "centered_season_year": 0.002538
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            7.13105,
+            7.269727
+          ],
+          "ENSO_c": [
+            -0.182979,
+            -0.053897
+          ],
+          "centered_season_year": [
+            -0.017023,
+            -0.007073
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -11.169311,
+          "normal_confidence_interval_percent": [
+            -16.721436,
+            -5.24703
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.044132,
+          "naive_inverse_prediction_mm": 1338.95125,
+          "smearing_adjusted_mean_prediction_mm": 1398.086025
+        },
+        "r_squared": 0.26458,
+        "interpretation": "One OLS model was fitted within cell 170800_2; the ENSO_c HAC-adjusted slope is -0.118438 on the log1p SWE scale."
+      },
+      "170900_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.921859,
+          "ENSO_c": -0.249195,
+          "centered_season_year": -0.008029
+        },
+        "hac_standard_errors": {
+          "const": 0.059355,
+          "ENSO_c": 0.059708,
+          "centered_season_year": 0.005082
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.805526,
+            6.038192
+          ],
+          "ENSO_c": [
+            -0.366221,
+            -0.13217
+          ],
+          "centered_season_year": [
+            -0.017989,
+            0.001931
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -22.057203,
+          "normal_confidence_interval_percent": [
+            -30.665045,
+            -12.380797
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.101405,
+          "naive_inverse_prediction_mm": 372.104614,
+          "smearing_adjusted_mean_prediction_mm": 409.939264
+        },
+        "r_squared": 0.23331,
+        "interpretation": "One OLS model was fitted within cell 170900_1; the ENSO_c HAC-adjusted slope is -0.249195 on the log1p SWE scale."
+      },
+      "170900_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.434917,
+          "ENSO_c": -0.169793,
+          "centered_season_year": -0.009541
+        },
+        "hac_standard_errors": {
+          "const": 0.055821,
+          "ENSO_c": 0.058095,
+          "centered_season_year": 0.004609
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.325511,
+            6.544324
+          ],
+          "ENSO_c": [
+            -0.283657,
+            -0.055928
+          ],
+          "centered_season_year": [
+            -0.018575,
+            -0.000506
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -15.616053,
+          "normal_confidence_interval_percent": [
+            -24.697511,
+            -5.439278
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.08728,
+          "naive_inverse_prediction_mm": 622.23115,
+          "smearing_adjusted_mean_prediction_mm": 676.626807
+        },
+        "r_squared": 0.173122,
+        "interpretation": "One OLS model was fitted within cell 170900_2; the ENSO_c HAC-adjusted slope is -0.169793 on the log1p SWE scale."
+      },
+      "171003_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.165797,
+          "ENSO_c": -0.154727,
+          "centered_season_year": -0.015315
+        },
+        "hac_standard_errors": {
+          "const": 0.089038,
+          "ENSO_c": 0.080358,
+          "centered_season_year": 0.008642
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            4.991285,
+            5.340309
+          ],
+          "ENSO_c": [
+            -0.312225,
+            0.002772
+          ],
+          "centered_season_year": [
+            -0.032253,
+            0.001624
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -14.335099,
+          "normal_confidence_interval_percent": [
+            -26.818315,
+            0.277585
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.191219,
+          "naive_inverse_prediction_mm": 174.176965,
+          "smearing_adjusted_mean_prediction_mm": 207.674192
+        },
+        "r_squared": 0.116676,
+        "interpretation": "One OLS model was fitted within cell 171003_1; the ENSO_c HAC-adjusted slope is -0.154727 on the log1p SWE scale."
+      },
+      "171003_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.05102,
+          "ENSO_c": -0.077647,
+          "centered_season_year": -0.011206
+        },
+        "hac_standard_errors": {
+          "const": 0.080138,
+          "ENSO_c": 0.068356,
+          "centered_season_year": 0.006141
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            5.893953,
+            6.208087
+          ],
+          "ENSO_c": [
+            -0.211621,
+            0.056328
+          ],
+          "centered_season_year": [
+            -0.023241,
+            0.00083
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -7.4709,
+          "normal_confidence_interval_percent": [
+            -19.072865,
+            5.794463
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.136693,
+          "naive_inverse_prediction_mm": 423.545911,
+          "smearing_adjusted_mean_prediction_mm": 481.578432
+        },
+        "r_squared": 0.077749,
+        "interpretation": "One OLS model was fitted within cell 171003_2; the ENSO_c HAC-adjusted slope is -0.077647 on the log1p SWE scale."
+      },
+      "171100_1": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.57803,
+          "ENSO_c": -0.162594,
+          "centered_season_year": -0.01149
+        },
+        "hac_standard_errors": {
+          "const": 0.050833,
+          "ENSO_c": 0.040018,
+          "centered_season_year": 0.003379
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.478398,
+            6.677662
+          ],
+          "ENSO_c": [
+            -0.241027,
+            -0.08416
+          ],
+          "centered_season_year": [
+            -0.018112,
+            -0.004868
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -15.006381,
+          "normal_confidence_interval_percent": [
+            -21.417959,
+            -8.071584
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.064092,
+          "naive_inverse_prediction_mm": 718.121351,
+          "smearing_adjusted_mean_prediction_mm": 764.211148
+        },
+        "r_squared": 0.235726,
+        "interpretation": "One OLS model was fitted within cell 171100_1; the ENSO_c HAC-adjusted slope is -0.162594 on the log1p SWE scale."
+      },
+      "171100_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 7.087881,
+          "ENSO_c": -0.074637,
+          "centered_season_year": 0.00386
+        },
+        "hac_standard_errors": {
+          "const": 0.039114,
+          "ENSO_c": 0.025023,
+          "centered_season_year": 0.002592
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            7.011219,
+            7.164542
+          ],
+          "ENSO_c": [
+            -0.12368,
+            -0.025593
+          ],
+          "centered_season_year": [
+            -0.001222,
+            0.008941
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -7.191968,
+          "normal_confidence_interval_percent": [
+            -11.633743,
+            -2.526828
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.033342,
+          "naive_inverse_prediction_mm": 1196.367396,
+          "smearing_adjusted_mean_prediction_mm": 1236.290579
+        },
+        "r_squared": 0.105982,
+        "interpretation": "One OLS model was fitted within cell 171100_2; the ENSO_c HAC-adjusted slope is -0.074637 on the log1p SWE scale."
+      },
+      "171100_3": {
+        "observation_count": 44,
+        "first_season": 1983,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.967564,
+          "ENSO_c": -0.045096,
+          "centered_season_year": 0.002078
+        },
+        "hac_standard_errors": {
+          "const": 0.042871,
+          "ENSO_c": 0.034242,
+          "centered_season_year": 0.002371
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.883538,
+            7.05159
+          ],
+          "ENSO_c": [
+            -0.11221,
+            0.022017
+          ],
+          "centered_season_year": [
+            -0.00257,
+            0.006725
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -4.409429,
+          "normal_confidence_interval_percent": [
+            -10.614347,
+            2.226116
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.03642,
+          "naive_inverse_prediction_mm": 1060.633028,
+          "smearing_adjusted_mean_prediction_mm": 1099.297467
+        },
+        "r_squared": 0.03788,
+        "interpretation": "One OLS model was fitted within cell 171100_3; the ENSO_c HAC-adjusted slope is -0.045096 on the log1p SWE scale."
+      },
+      "171200_2": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 5.008928,
+          "ENSO_c": -0.072293,
+          "centered_season_year": -0.014806
+        },
+        "hac_standard_errors": {
+          "const": 0.085756,
+          "ENSO_c": 0.071174,
+          "centered_season_year": 0.007649
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            4.840849,
+            5.177007
+          ],
+          "ENSO_c": [
+            -0.211791,
+            0.067205
+          ],
+          "centered_season_year": [
+            -0.029798,
+            0.000186
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -6.974171,
+          "normal_confidence_interval_percent": [
+            -19.086621,
+            6.951471
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.13418,
+          "naive_inverse_prediction_mm": 148.74414,
+          "smearing_adjusted_mean_prediction_mm": 168.836865
+        },
+        "r_squared": 0.123747,
+        "interpretation": "One OLS model was fitted within cell 171200_2; the ENSO_c HAC-adjusted slope is -0.072293 on the log1p SWE scale."
+      },
+      "171200_3": {
+        "observation_count": 45,
+        "first_season": 1982,
+        "last_season": 2026,
+        "hac_max_lags": 3,
+        "coefficients": {
+          "const": 6.231243,
+          "ENSO_c": -0.030676,
+          "centered_season_year": -0.004446
+        },
+        "hac_standard_errors": {
+          "const": 0.062471,
+          "ENSO_c": 0.056141,
+          "centered_season_year": 0.005554
+        },
+        "normal_confidence_intervals": {
+          "const": [
+            6.108802,
+            6.353685
+          ],
+          "ENSO_c": [
+            -0.14071,
+            0.079358
+          ],
+          "centered_season_year": [
+            -0.015331,
+            0.006439
+          ]
+        },
+        "back_transformed_enso_effect": {
+          "method": "100 * expm1(beta_ENSO)",
+          "estimand": "percent_change_in_one_plus_cell_mean_SWE_mm",
+          "estimate_percent": -3.021027,
+          "normal_confidence_interval_percent": [
+            -13.125879,
+            8.259182
+          ]
+        },
+        "retransformation": {
+          "method": "Duan nonparametric smearing",
+          "reference_prediction": "ENSO_c = 0 and centered_season_year = 0",
+          "smearing_factor": 1.075582,
+          "naive_inverse_prediction_mm": 507.387147,
+          "smearing_adjusted_mean_prediction_mm": 545.812255
+        },
+        "r_squared": 0.025629,
+        "interpretation": "One OLS model was fitted within cell 171200_3; the ENSO_c HAC-adjusted slope is -0.030676 on the log1p SWE scale."
+      }
+    }
+  }
+}

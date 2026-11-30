@@ -4,6 +4,11 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.o3.calc.elevation_tertiles import (
+    calculate_elevation_tertiles,
+    derive_elevation_tertiles,
+)
+
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -11,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def assign_cells(
     dataset_path,
     output_path,
+    cut_points=None,
 ):
     dataset = pd.read_csv(dataset_path)
     required = {"station_name", "season", "huc6", "elevation_m"}
@@ -30,8 +36,10 @@ def assign_cells(
     if dataset["elevation_m"].isna().any():
         raise ValueError("elevation_m must contain numeric values")
 
-    station_elevations = dataset.drop_duplicates("station_name")["elevation_m"]
-    lower_cut, upper_cut = station_elevations.quantile([1 / 3, 2 / 3])
+    if cut_points is None:
+        cut_points = derive_elevation_tertiles(dataset)["cut_points_m"]
+    lower_cut = cut_points["lower"]
+    upper_cut = cut_points["upper"]
     dataset["elevation_tertile"] = (
         1
         + (dataset["elevation_m"] > lower_cut).astype(int)
@@ -127,11 +135,13 @@ def filter_cells_by_season_support(
 def main(
     dataset_path=ROOT / "data" / "ds2.csv",
     output_path=ROOT / "data" / "ds3.csv",
+    result_path=ROOT / "results" / "res3.json",
 ):
     with tempfile.TemporaryDirectory() as temporary_directory:
         cells_path = Path(temporary_directory) / "cells.csv"
         means_path = Path(temporary_directory) / "cell_season_means.csv"
-        assign_cells(dataset_path, cells_path)
+        cut_points = calculate_elevation_tertiles(dataset_path, result_path)
+        assign_cells(dataset_path, cells_path, cut_points)
         calculate_cell_season_means(cells_path, means_path)
         filter_cells_by_season_support(means_path, output_path)
 

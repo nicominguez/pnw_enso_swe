@@ -1,20 +1,20 @@
 # 15 - Report support counts and Durbin-Watson per cell
 
 ## Category
-Statistical analysis - O3
+Statistical analysis - O4
 
 ## Plan step
-Statistical analysis step 9
+Statistical analysis step 9 (O4)
 
 ## Objective
 Produce station, season, condensation, post-condensation, and Durbin-Watson support summaries.
 
 ## Implementation
-- Work under `src/o3/calc/`.
+- Work under `src/o4/calc/`.
 - Count stations, seasons, seasons before and after condensation, and total points after condensation.
 - Calculate Durbin-Watson statistics per cell to justify HAC estimation.
 - Keep the analysis within the cell/zone model structure; do not add an unspecified spatial term.
-- Store summaries in `results/res3.json`.
+- Store summaries in `results/res4.json`.
 
 ## Acceptance criteria
 - Counts are reported for stations and seasons before and after condensation.
