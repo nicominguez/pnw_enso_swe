@@ -308,201 +308,208 @@
   },
   "support_and_durbin_watson": {
     "before_condensation": {
-      "row_count": 10963,
-      "station_count": 288,
-      "season_count": 45,
-      "point_kind": "station_season"
+      "row_count": 57003,
+      "station_count": 295,
+      "season_count": 46,
+      "point_kind": "station_month",
+      "station_season_count": 11462
     },
     "after_condensation": {
       "row_count": 10963,
       "station_count": 288,
       "season_count": 45,
       "point_kind": "station_season",
-      "point_count": 1920,
+      "point_count": 10963
+    },
+    "after_cell_support_filter": {
+      "row_count": 10963,
+      "station_count": 288,
+      "season_count": 45,
+      "point_kind": "station_season",
       "cell_count": 43,
       "cell_season_count": 1920
     },
     "durbin_watson": {
       "test": "Durbin-Watson",
       "statistic_name": "Durbin-Watson statistic",
-      "model": "OLS of log1pSWE_mm on ENSO_c fit separately within each cell_id, with seasons ordered for the residual sequence.",
+      "model": "OLS of log1pSWE_mm on ENSO_c and centered season year, fit separately within each cell_id, with seasons ordered for the residual sequence.",
       "observation_unit": "unique cell_id-season pair",
       "by_cell": {
         "170101_1": {
           "observation_count": 45,
-          "statistic": 1.642213
+          "statistic": 1.91688
         },
         "170101_2": {
           "observation_count": 45,
-          "statistic": 2.054455
+          "statistic": 2.071208
         },
         "170101_3": {
           "observation_count": 45,
-          "statistic": 1.837838
+          "statistic": 1.838706
         },
         "170102_1": {
           "observation_count": 45,
-          "statistic": 1.846262
+          "statistic": 1.948534
         },
         "170102_2": {
           "observation_count": 45,
-          "statistic": 1.92134
+          "statistic": 2.085483
         },
         "170102_3": {
           "observation_count": 45,
-          "statistic": 1.595352
+          "statistic": 1.610127
         },
         "170103_1": {
           "observation_count": 45,
-          "statistic": 1.978274
+          "statistic": 2.044642
         },
         "170103_2": {
           "observation_count": 45,
-          "statistic": 1.737048
+          "statistic": 2.279534
         },
         "170200_1": {
           "observation_count": 45,
-          "statistic": 1.522757
+          "statistic": 1.834787
         },
         "170200_2": {
           "observation_count": 45,
-          "statistic": 1.325014
+          "statistic": 1.742267
         },
         "170300_1": {
           "observation_count": 45,
-          "statistic": 2.099861
+          "statistic": 2.195073
         },
         "170300_2": {
           "observation_count": 45,
-          "statistic": 1.865235
+          "statistic": 1.997009
         },
         "170401_3": {
           "observation_count": 45,
-          "statistic": 1.595705
+          "statistic": 1.643412
         },
         "170402_2": {
           "observation_count": 40,
-          "statistic": 1.692646
+          "statistic": 1.693255
         },
         "170402_3": {
           "observation_count": 45,
-          "statistic": 1.669244
+          "statistic": 1.676933
         },
         "170501_1": {
           "observation_count": 40,
-          "statistic": 1.922613
+          "statistic": 1.932121
         },
         "170501_2": {
           "observation_count": 45,
-          "statistic": 1.658862
+          "statistic": 1.946984
         },
         "170501_3": {
           "observation_count": 45,
-          "statistic": 1.768719
+          "statistic": 1.851805
         },
         "170502_2": {
           "observation_count": 45,
-          "statistic": 2.07042
+          "statistic": 2.234864
         },
         "170601_1": {
           "observation_count": 45,
-          "statistic": 1.36715
+          "statistic": 1.8292
         },
         "170601_2": {
           "observation_count": 45,
-          "statistic": 2.023752
+          "statistic": 2.147042
         },
         "170601_3": {
           "observation_count": 45,
-          "statistic": 1.95679
+          "statistic": 2.303508
         },
         "170602_2": {
           "observation_count": 45,
-          "statistic": 1.832383
+          "statistic": 1.917573
         },
         "170602_3": {
           "observation_count": 45,
-          "statistic": 1.807191
+          "statistic": 1.861665
         },
         "170603_1": {
           "observation_count": 42,
-          "statistic": 1.590128
+          "statistic": 2.1147
         },
         "170603_2": {
           "observation_count": 44,
-          "statistic": 2.180798
+          "statistic": 2.244499
         },
         "170603_3": {
           "observation_count": 45,
-          "statistic": 1.942874
+          "statistic": 1.945406
         },
         "170701_1": {
           "observation_count": 45,
-          "statistic": 1.969734
+          "statistic": 2.153949
         },
         "170701_2": {
           "observation_count": 45,
-          "statistic": 1.982376
+          "statistic": 1.986606
         },
         "170702_2": {
           "observation_count": 45,
-          "statistic": 1.789526
+          "statistic": 1.890172
         },
         "170703_1": {
           "observation_count": 45,
-          "statistic": 1.768528
+          "statistic": 1.953781
         },
         "170703_2": {
           "observation_count": 45,
-          "statistic": 1.863832
+          "statistic": 1.979759
         },
         "170800_1": {
           "observation_count": 45,
-          "statistic": 2.054128
+          "statistic": 2.08224
         },
         "170800_2": {
           "observation_count": 45,
-          "statistic": 1.89568
+          "statistic": 2.344087
         },
         "170900_1": {
           "observation_count": 45,
-          "statistic": 1.939267
+          "statistic": 2.026897
         },
         "170900_2": {
           "observation_count": 45,
-          "statistic": 1.93045
+          "statistic": 2.072104
         },
         "171003_1": {
           "observation_count": 45,
-          "statistic": 1.635505
+          "statistic": 1.77265
         },
         "171003_2": {
           "observation_count": 45,
-          "statistic": 1.722937
+          "statistic": 1.837586
         },
         "171100_1": {
           "observation_count": 45,
-          "statistic": 1.834566
+          "statistic": 2.108154
         },
         "171100_2": {
           "observation_count": 45,
-          "statistic": 1.90089
+          "statistic": 1.964424
         },
         "171100_3": {
           "observation_count": 44,
-          "statistic": 1.631087
+          "statistic": 1.647561
         },
         "171200_2": {
           "observation_count": 45,
-          "statistic": 1.578694
+          "statistic": 1.771385
         },
         "171200_3": {
           "observation_count": 45,
-          "statistic": 1.872214
+          "statistic": 1.905472
         }
       }
     },
-    "interpretation": "The per-cell Durbin-Watson statistics describe temporal residual dependence after adjusting for ENSO_c. They support one model per cell and justify the temporal HAC settings for subsequent fits without introducing an unspecified spatial term."
+    "interpretation": "The per-cell Durbin-Watson statistics describe temporal residual dependence after adjusting for ENSO_c and the general season trend. They support one model per cell and justify the temporal HAC settings for subsequent fits without introducing an unspecified spatial term."
   },
   "hac_parameters": {
     "test": "OLS with Newey-West HAC standard errors",
@@ -2581,5 +2588,641 @@
         "interpretation": "One OLS model was fitted within cell 171200_3; the ENSO_c HAC-adjusted slope is -0.030676 on the log1p SWE scale."
       }
     }
+  },
+  "station_set_sensitivity": {
+    "criterion": "Retain stations observed in at least 90% of the cell's available seasons; exploratory sensitivity analysis.",
+    "hac_kernel": "Bartlett (Newey-West)",
+    "hac_lag_rule": "floor(4 * (T / 100) ** (2 / 9))",
+    "hac_small_sample_correction": true,
+    "reference_distribution": "normal",
+    "cell_count": 43,
+    "station_season_count_full": 10963,
+    "station_season_count_retained": 8859,
+    "station_season_rows_lost": 2104,
+    "fraction_station_season_rows_lost": 0.191918,
+    "median_absolute_effect_change_percentage_points": 0.065482,
+    "maximum_absolute_effect_change_percentage_points": 5.42261,
+    "cell_with_largest_absolute_effect_change": "170601_1",
+    "negative_effect_count_full": 43,
+    "negative_effect_count_retained": 43,
+    "by_cell": {
+      "170101_1": {
+        "station_count": 3,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 113,
+        "retained_station_season_count": 90,
+        "season_count": 45,
+        "full_beta_ENSO": -0.0797,
+        "retained_beta_ENSO": -0.074433,
+        "beta_difference": 0.005267,
+        "full_effect_percent": -7.660664,
+        "retained_effect_percent": -7.172994,
+        "effect_difference_percentage_points": 0.48767
+      },
+      "170101_2": {
+        "station_count": 4,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 150,
+        "retained_station_season_count": 90,
+        "season_count": 45,
+        "full_beta_ENSO": -0.078286,
+        "retained_beta_ENSO": -0.058179,
+        "beta_difference": 0.020106,
+        "full_effect_percent": -7.529979,
+        "retained_effect_percent": -5.651922,
+        "effect_difference_percentage_points": 1.878057
+      },
+      "170101_3": {
+        "station_count": 1,
+        "retained_station_count": 1,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 45,
+        "retained_station_season_count": 45,
+        "season_count": 45,
+        "full_beta_ENSO": -0.054869,
+        "retained_beta_ENSO": -0.054869,
+        "beta_difference": 0.0,
+        "full_effect_percent": -5.339115,
+        "retained_effect_percent": -5.339115,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170102_1": {
+        "station_count": 3,
+        "retained_station_count": 3,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 135,
+        "retained_station_season_count": 135,
+        "season_count": 45,
+        "full_beta_ENSO": -0.119508,
+        "retained_beta_ENSO": -0.119508,
+        "beta_difference": 0.0,
+        "full_effect_percent": -11.264277,
+        "retained_effect_percent": -11.264277,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170102_2": {
+        "station_count": 18,
+        "retained_station_count": 12,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 667,
+        "retained_station_season_count": 536,
+        "season_count": 45,
+        "full_beta_ENSO": -0.080272,
+        "retained_beta_ENSO": -0.076128,
+        "beta_difference": 0.004144,
+        "full_effect_percent": -7.713466,
+        "retained_effect_percent": -7.33027,
+        "effect_difference_percentage_points": 0.383197
+      },
+      "170102_3": {
+        "station_count": 15,
+        "retained_station_count": 12,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 603,
+        "retained_station_season_count": 536,
+        "season_count": 45,
+        "full_beta_ENSO": -0.080687,
+        "retained_beta_ENSO": -0.079165,
+        "beta_difference": 0.001522,
+        "full_effect_percent": -7.751755,
+        "retained_effect_percent": -7.611245,
+        "effect_difference_percentage_points": 0.14051
+      },
+      "170103_1": {
+        "station_count": 5,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 184,
+        "retained_station_season_count": 90,
+        "season_count": 45,
+        "full_beta_ENSO": -0.162018,
+        "retained_beta_ENSO": -0.219297,
+        "beta_difference": -0.057279,
+        "full_effect_percent": -14.957448,
+        "retained_effect_percent": -19.691687,
+        "effect_difference_percentage_points": -4.734239
+      },
+      "170103_2": {
+        "station_count": 3,
+        "retained_station_count": 3,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 133,
+        "retained_station_season_count": 133,
+        "season_count": 45,
+        "full_beta_ENSO": -0.097748,
+        "retained_beta_ENSO": -0.097748,
+        "beta_difference": 0.0,
+        "full_effect_percent": -9.312275,
+        "retained_effect_percent": -9.312275,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170200_1": {
+        "station_count": 9,
+        "retained_station_count": 5,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 287,
+        "retained_station_season_count": 224,
+        "season_count": 45,
+        "full_beta_ENSO": -0.047206,
+        "retained_beta_ENSO": -0.038878,
+        "beta_difference": 0.008328,
+        "full_effect_percent": -4.610906,
+        "retained_effect_percent": -3.813174,
+        "effect_difference_percentage_points": 0.797733
+      },
+      "170200_2": {
+        "station_count": 4,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 139,
+        "retained_station_season_count": 88,
+        "season_count": 45,
+        "full_beta_ENSO": -0.042769,
+        "retained_beta_ENSO": -0.032458,
+        "beta_difference": 0.010312,
+        "full_effect_percent": -4.186743,
+        "retained_effect_percent": -3.193653,
+        "effect_difference_percentage_points": 0.99309
+      },
+      "170300_1": {
+        "station_count": 4,
+        "retained_station_count": 4,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 173,
+        "retained_station_season_count": 173,
+        "season_count": 45,
+        "full_beta_ENSO": -0.09479,
+        "retained_beta_ENSO": -0.09479,
+        "beta_difference": 0.0,
+        "full_effect_percent": -9.043573,
+        "retained_effect_percent": -9.043573,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170300_2": {
+        "station_count": 5,
+        "retained_station_count": 4,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 213,
+        "retained_station_season_count": 177,
+        "season_count": 45,
+        "full_beta_ENSO": -0.05511,
+        "retained_beta_ENSO": -0.051591,
+        "beta_difference": 0.003519,
+        "full_effect_percent": -5.361916,
+        "retained_effect_percent": -5.028319,
+        "effect_difference_percentage_points": 0.333597
+      },
+      "170401_3": {
+        "station_count": 12,
+        "retained_station_count": 9,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 502,
+        "retained_station_season_count": 398,
+        "season_count": 45,
+        "full_beta_ENSO": -0.071925,
+        "retained_beta_ENSO": -0.071721,
+        "beta_difference": 0.000203,
+        "full_effect_percent": -6.939921,
+        "retained_effect_percent": -6.920989,
+        "effect_difference_percentage_points": 0.018933
+      },
+      "170402_2": {
+        "station_count": 2,
+        "retained_station_count": 1,
+        "minimum_seasons_present": 36,
+        "full_station_season_count": 74,
+        "retained_station_season_count": 40,
+        "season_count": 40,
+        "full_beta_ENSO": -0.074874,
+        "retained_beta_ENSO": -0.081394,
+        "beta_difference": -0.00652,
+        "full_effect_percent": -7.213994,
+        "retained_effect_percent": -7.816948,
+        "effect_difference_percentage_points": -0.602954
+      },
+      "170402_3": {
+        "station_count": 32,
+        "retained_station_count": 22,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 1207,
+        "retained_station_season_count": 983,
+        "season_count": 45,
+        "full_beta_ENSO": -0.047536,
+        "retained_beta_ENSO": -0.047108,
+        "beta_difference": 0.000428,
+        "full_effect_percent": -4.642341,
+        "retained_effect_percent": -4.601521,
+        "effect_difference_percentage_points": 0.040821
+      },
+      "170501_1": {
+        "station_count": 1,
+        "retained_station_count": 1,
+        "minimum_seasons_present": 36,
+        "full_station_season_count": 40,
+        "retained_station_season_count": 40,
+        "season_count": 40,
+        "full_beta_ENSO": -0.115657,
+        "retained_beta_ENSO": -0.115657,
+        "beta_difference": 0.0,
+        "full_effect_percent": -10.92194,
+        "retained_effect_percent": -10.92194,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170501_2": {
+        "station_count": 12,
+        "retained_station_count": 9,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 477,
+        "retained_station_season_count": 403,
+        "season_count": 45,
+        "full_beta_ENSO": -0.058098,
+        "retained_beta_ENSO": -0.059593,
+        "beta_difference": -0.001494,
+        "full_effect_percent": -5.644263,
+        "retained_effect_percent": -5.785168,
+        "effect_difference_percentage_points": -0.140905
+      },
+      "170501_3": {
+        "station_count": 17,
+        "retained_station_count": 15,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 706,
+        "retained_station_season_count": 674,
+        "season_count": 45,
+        "full_beta_ENSO": -0.048238,
+        "retained_beta_ENSO": -0.047551,
+        "beta_difference": 0.000687,
+        "full_effect_percent": -4.709299,
+        "retained_effect_percent": -4.643818,
+        "effect_difference_percentage_points": 0.065482
+      },
+      "170502_2": {
+        "station_count": 5,
+        "retained_station_count": 5,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 224,
+        "retained_station_season_count": 224,
+        "season_count": 45,
+        "full_beta_ENSO": -0.065398,
+        "retained_beta_ENSO": -0.065398,
+        "beta_difference": 0.0,
+        "full_effect_percent": -6.330561,
+        "retained_effect_percent": -6.330561,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170601_1": {
+        "station_count": 2,
+        "retained_station_count": 1,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 71,
+        "retained_station_season_count": 45,
+        "season_count": 45,
+        "full_beta_ENSO": -0.219205,
+        "retained_beta_ENSO": -0.15387,
+        "beta_difference": 0.065335,
+        "full_effect_percent": -19.684273,
+        "retained_effect_percent": -14.261663,
+        "effect_difference_percentage_points": 5.42261
+      },
+      "170601_2": {
+        "station_count": 4,
+        "retained_station_count": 3,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 161,
+        "retained_station_season_count": 135,
+        "season_count": 45,
+        "full_beta_ENSO": -0.085399,
+        "retained_beta_ENSO": -0.070318,
+        "beta_difference": 0.015082,
+        "full_effect_percent": -8.185442,
+        "retained_effect_percent": -6.790225,
+        "effect_difference_percentage_points": 1.395217
+      },
+      "170601_3": {
+        "station_count": 2,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 89,
+        "retained_station_season_count": 89,
+        "season_count": 45,
+        "full_beta_ENSO": -0.06272,
+        "retained_beta_ENSO": -0.06272,
+        "beta_difference": 0.0,
+        "full_effect_percent": -6.079337,
+        "retained_effect_percent": -6.079337,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170602_2": {
+        "station_count": 2,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 90,
+        "retained_station_season_count": 90,
+        "season_count": 45,
+        "full_beta_ENSO": -0.071029,
+        "retained_beta_ENSO": -0.071029,
+        "beta_difference": 0.0,
+        "full_effect_percent": -6.856542,
+        "retained_effect_percent": -6.856542,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170602_3": {
+        "station_count": 8,
+        "retained_station_count": 6,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 338,
+        "retained_station_season_count": 268,
+        "season_count": 45,
+        "full_beta_ENSO": -0.057951,
+        "retained_beta_ENSO": -0.061012,
+        "beta_difference": -0.003061,
+        "full_effect_percent": -5.630396,
+        "retained_effect_percent": -5.918794,
+        "effect_difference_percentage_points": -0.288398
+      },
+      "170603_1": {
+        "station_count": 3,
+        "retained_station_count": 1,
+        "minimum_seasons_present": 38,
+        "full_station_season_count": 85,
+        "retained_station_season_count": 42,
+        "season_count": 42,
+        "full_beta_ENSO": -0.196928,
+        "retained_beta_ENSO": -0.197764,
+        "beta_difference": -0.000836,
+        "full_effect_percent": -17.875063,
+        "retained_effect_percent": -17.94369,
+        "effect_difference_percentage_points": -0.068626
+      },
+      "170603_2": {
+        "station_count": 5,
+        "retained_station_count": 5,
+        "minimum_seasons_present": 40,
+        "full_station_season_count": 214,
+        "retained_station_season_count": 214,
+        "season_count": 44,
+        "full_beta_ENSO": -0.084702,
+        "retained_beta_ENSO": -0.084702,
+        "beta_difference": 0.0,
+        "full_effect_percent": -8.121431,
+        "retained_effect_percent": -8.121431,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170603_3": {
+        "station_count": 2,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 87,
+        "retained_station_season_count": 87,
+        "season_count": 45,
+        "full_beta_ENSO": -0.122166,
+        "retained_beta_ENSO": -0.122166,
+        "beta_difference": 0.0,
+        "full_effect_percent": -11.499871,
+        "retained_effect_percent": -11.499871,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170701_1": {
+        "station_count": 5,
+        "retained_station_count": 4,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 194,
+        "retained_station_season_count": 180,
+        "season_count": 45,
+        "full_beta_ENSO": -0.189531,
+        "retained_beta_ENSO": -0.185799,
+        "beta_difference": 0.003732,
+        "full_effect_percent": -17.265323,
+        "retained_effect_percent": -16.955986,
+        "effect_difference_percentage_points": 0.309337
+      },
+      "170701_2": {
+        "station_count": 6,
+        "retained_station_count": 3,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 174,
+        "retained_station_season_count": 133,
+        "season_count": 45,
+        "full_beta_ENSO": -0.113902,
+        "retained_beta_ENSO": -0.11469,
+        "beta_difference": -0.000789,
+        "full_effect_percent": -10.765435,
+        "retained_effect_percent": -10.835778,
+        "effect_difference_percentage_points": -0.070343
+      },
+      "170702_2": {
+        "station_count": 3,
+        "retained_station_count": 3,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 134,
+        "retained_station_season_count": 134,
+        "season_count": 45,
+        "full_beta_ENSO": -0.067383,
+        "retained_beta_ENSO": -0.067383,
+        "beta_difference": 0.0,
+        "full_effect_percent": -6.516316,
+        "retained_effect_percent": -6.516316,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170703_1": {
+        "station_count": 1,
+        "retained_station_count": 1,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 45,
+        "retained_station_season_count": 45,
+        "season_count": 45,
+        "full_beta_ENSO": -0.256714,
+        "retained_beta_ENSO": -0.256714,
+        "beta_difference": 0.0,
+        "full_effect_percent": -22.641024,
+        "retained_effect_percent": -22.641024,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170703_2": {
+        "station_count": 6,
+        "retained_station_count": 6,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 270,
+        "retained_station_season_count": 270,
+        "season_count": 45,
+        "full_beta_ENSO": -0.086481,
+        "retained_beta_ENSO": -0.086481,
+        "beta_difference": 0.0,
+        "full_effect_percent": -8.284672,
+        "retained_effect_percent": -8.284672,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170800_1": {
+        "station_count": 16,
+        "retained_station_count": 10,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 551,
+        "retained_station_season_count": 437,
+        "season_count": 45,
+        "full_beta_ENSO": -0.191376,
+        "retained_beta_ENSO": -0.19825,
+        "beta_difference": -0.006874,
+        "full_effect_percent": -17.417803,
+        "retained_effect_percent": -17.983492,
+        "effect_difference_percentage_points": -0.56569
+      },
+      "170800_2": {
+        "station_count": 1,
+        "retained_station_count": 1,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 45,
+        "retained_station_season_count": 45,
+        "season_count": 45,
+        "full_beta_ENSO": -0.118438,
+        "retained_beta_ENSO": -0.118438,
+        "beta_difference": 0.0,
+        "full_effect_percent": -11.169306,
+        "retained_effect_percent": -11.169306,
+        "effect_difference_percentage_points": 0.0
+      },
+      "170900_1": {
+        "station_count": 15,
+        "retained_station_count": 13,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 614,
+        "retained_station_season_count": 584,
+        "season_count": 45,
+        "full_beta_ENSO": -0.249195,
+        "retained_beta_ENSO": -0.252718,
+        "beta_difference": -0.003523,
+        "full_effect_percent": -22.057232,
+        "retained_effect_percent": -22.331325,
+        "effect_difference_percentage_points": -0.274093
+      },
+      "170900_2": {
+        "station_count": 3,
+        "retained_station_count": 3,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 135,
+        "retained_station_season_count": 135,
+        "season_count": 45,
+        "full_beta_ENSO": -0.169793,
+        "retained_beta_ENSO": -0.169793,
+        "beta_difference": 0.0,
+        "full_effect_percent": -15.616029,
+        "retained_effect_percent": -15.616029,
+        "effect_difference_percentage_points": 0.0
+      },
+      "171003_1": {
+        "station_count": 3,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 113,
+        "retained_station_season_count": 90,
+        "season_count": 45,
+        "full_beta_ENSO": -0.154727,
+        "retained_beta_ENSO": -0.154535,
+        "beta_difference": 0.000191,
+        "full_effect_percent": -14.335062,
+        "retained_effect_percent": -14.318663,
+        "effect_difference_percentage_points": 0.016399
+      },
+      "171003_2": {
+        "station_count": 3,
+        "retained_station_count": 3,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 134,
+        "retained_station_season_count": 134,
+        "season_count": 45,
+        "full_beta_ENSO": -0.077647,
+        "retained_beta_ENSO": -0.077647,
+        "beta_difference": 0.0,
+        "full_effect_percent": -7.470867,
+        "retained_effect_percent": -7.470867,
+        "effect_difference_percentage_points": 0.0
+      },
+      "171100_1": {
+        "station_count": 26,
+        "retained_station_count": 4,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 744,
+        "retained_station_season_count": 178,
+        "season_count": 45,
+        "full_beta_ENSO": -0.162594,
+        "retained_beta_ENSO": -0.153811,
+        "beta_difference": 0.008782,
+        "full_effect_percent": -15.00634,
+        "retained_effect_percent": -14.256613,
+        "effect_difference_percentage_points": 0.749727
+      },
+      "171100_2": {
+        "station_count": 9,
+        "retained_station_count": 3,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 253,
+        "retained_station_season_count": 131,
+        "season_count": 45,
+        "full_beta_ENSO": -0.074637,
+        "retained_beta_ENSO": -0.078072,
+        "beta_difference": -0.003435,
+        "full_effect_percent": -7.191942,
+        "retained_effect_percent": -7.510184,
+        "effect_difference_percentage_points": -0.318243
+      },
+      "171100_3": {
+        "station_count": 1,
+        "retained_station_count": 1,
+        "minimum_seasons_present": 40,
+        "full_station_season_count": 44,
+        "retained_station_season_count": 44,
+        "season_count": 44,
+        "full_beta_ENSO": -0.045096,
+        "retained_beta_ENSO": -0.045096,
+        "beta_difference": 0.0,
+        "full_effect_percent": -4.409466,
+        "retained_effect_percent": -4.409466,
+        "effect_difference_percentage_points": 0.0
+      },
+      "171200_2": {
+        "station_count": 3,
+        "retained_station_count": 2,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 126,
+        "retained_station_season_count": 90,
+        "season_count": 45,
+        "full_beta_ENSO": -0.072293,
+        "retained_beta_ENSO": -0.058041,
+        "beta_difference": 0.014252,
+        "full_effect_percent": -6.974169,
+        "retained_effect_percent": -5.638836,
+        "effect_difference_percentage_points": 1.335332
+      },
+      "171200_3": {
+        "station_count": 4,
+        "retained_station_count": 4,
+        "minimum_seasons_present": 41,
+        "full_station_season_count": 180,
+        "retained_station_season_count": 180,
+        "season_count": 45,
+        "full_beta_ENSO": -0.030676,
+        "retained_beta_ENSO": -0.030676,
+        "beta_difference": 0.0,
+        "full_effect_percent": -3.021003,
+        "retained_effect_percent": -3.021003,
+        "effect_difference_percentage_points": 0.0
+      }
+    }
+  },
+  "station_season_variance": {
+    "model": "Descriptive OLS variance decomposition of log1p(SWE_mm) using additive station and season fixed effects.",
+    "observation_unit": "station-season",
+    "observation_count": 10963,
+    "station_count": 288,
+    "season_count": 45,
+    "station_only_r_squared": 0.688288,
+    "season_only_r_squared": 0.126061,
+    "combined_r_squared": 0.814674,
+    "station_incremental_share_of_total_variance": 0.688613,
+    "station_partial_r_squared_given_season": 0.787942,
+    "season_incremental_share_of_total_variance": 0.126386,
+    "season_partial_r_squared_given_station": 0.405458,
+    "inference": "Descriptive only. No F-test p-values are reported because the station-season rows share station and season effects and seasons may be serially dependent; an independent-row F test would not provide valid inference."
   }
 }

@@ -73,7 +73,7 @@ def plot_monthly_swe_enso(dataset_path, output_path):
         color="0.55",
         markersize=3,
     )
-    axes[1].set_ylabel("ENSO (°C; previous month)")
+    axes[1].set_ylabel("Niño 3.4 (°C; previous month)")
     axes[1].set_xlabel("Month")
     axes[1].axhline(0, color="black", linewidth=0.6)
     axes[1].grid(axis="y", alpha=0.3)
@@ -91,7 +91,7 @@ def plot_monthly_swe_enso(dataset_path, output_path):
         axes[0].text(
             left + (right - left) / 2,
             0.96,
-            f"Temporada {season}",
+            f"Season {season}",
             color=color,
             ha="center",
             va="top",
@@ -102,7 +102,7 @@ def plot_monthly_swe_enso(dataset_path, output_path):
         peak_value = group.loc[peak, "SWE_mm"]
         axes[0].plot(peak, peak_value, "*", color="crimson", markersize=15)
         axes[0].annotate(
-            f"pico {peak_value:.0f}",
+            f"peak {peak_value:.0f}",
             (peak, peak_value),
             xytext=(0, 10),
             textcoords="offset points",
@@ -116,7 +116,7 @@ def plot_monthly_swe_enso(dataset_path, output_path):
         axes[1].text(
             left + (right - left) / 2,
             mean,
-            f"media {mean:.2f}",
+            f"mean {mean:.2f}",
             color="crimson",
             fontweight="bold",
             ha="center",
@@ -126,7 +126,7 @@ def plot_monthly_swe_enso(dataset_path, output_path):
 
     axes[-1].set_xticks(months, months.strftime("%b\n%y"))
     axes[0].set_ylim(0, monthly["SWE_mm"].max() * 1.3)
-    figure.suptitle(f"{STATION}: monthly SWE and lagged ENSO")
+    figure.suptitle(f"{STATION}: monthly SWE and Niño 3.4 anomaly")
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)

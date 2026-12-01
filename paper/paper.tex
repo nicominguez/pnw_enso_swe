@@ -1,0 +1,190 @@
+\documentclass[9pt,twocolumn]{extarticle}
+\usepackage[a4paper,margin=2cm,columnsep=0.7cm]{geometry}
+\usepackage{amsmath,hyperref,booktabs,tabularx,graphicx,longtable}
+\usepackage{microtype}
+
+\title{Association between ENSO and SWE by Watershed and Elevation in the Pacific Northwest, USA}
+\author{Nicolas Minguez Aguirre}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+El Ni\~no--Southern Oscillation (ENSO) variability may alter mountain snowpack, but associations may differ across watersheds and elevations. This study quantified the relationship between the seasonal NOAA Ni\~no 3.4 sea-surface-temperature anomaly and peak snow water equivalent (SWE) across the Pacific Northwest. We analyzed 10{,}963 complete station--seasons from 288 Snowpack Telemetry (SNOTEL) sites, aggregated into 1{,}920 cell--seasons within 43 occupied hydrologic unit code 6 (HUC6) watershed--elevation cells over 45 winters (1981/82--2025/26). For each cell, ordinary least squares models related $\log(1+\overline{\mathrm{SWE}})$ to seasonal Ni\~no 3.4 while adjusting for a linear time trend. Inference used Newey--West heteroskedasticity- and autocorrelation-consistent standard errors. All 43 estimated associations were negative. The median estimated change was $-7.7\%$ in $1+\overline{\mathrm{SWE}}$ per $+1\,^{\circ}\mathrm{C}$ of Ni\~no 3.4, with cell estimates ranging from $-22.6\%$ to $-3.0\%$; unadjusted 95\% intervals excluded zero in 24 cells. Spatial dependence and spatial heterogeneity were outside the scope of this analysis; consequently, no global model was formulated. These observational, cell-specific associations should not be interpreted as causal ENSO effects. Estimates varied in precision, the SNOTEL station network was not a random sample, and confidence intervals were not adjusted for multiple comparisons.
+\end{abstract}
+
+\section{Introduction}
+Snow water equivalent (SWE) is the amount of liquid water contained in a snowpack and is relevant to seasonal water availability in the Pacific Northwest. Prior work has examined interannual climate variability and western U.S. snowpack \cite{cayan1996}, while regional studies have documented long-term changes in Cascade snowpack and their relationships with temperature and precipitation \cite{mote2008}. The El Ni\~no--Southern Oscillation (ENSO) is a coupled ocean--atmosphere phenomenon; this analysis uses the monthly sea-surface-temperature anomaly in the Ni\~no 3.4 region as its ENSO measure \cite{psl_csv}.
+
+We ask whether the association between seasonal Ni\~no 3.4 and peak SWE differs across HUC6 watersheds and elevation bands in the Pacific Northwest. Watershed and elevation are geographically related, and neighboring cells may share climate variability. We therefore estimate a separate temporal association for each occupied watershed--elevation cell and do not interpret differences between cells as formally tested contrasts. The analysis is descriptive and does not identify a causal ENSO effect.
+
+\section{Data and methods}
+\paragraph{Data sources.}
+Monthly SWE and station metadata were obtained from the U.S. Department of Agriculture (USDA) Natural Resources Conservation Service (NRCS) Snowpack Telemetry (SNOTEL) network through the Air and Water Database (AWDB) application programming interface \cite{awdb}. Monthly Ni\~no 3.4 anomalies were obtained from the National Oceanic and Atmospheric Administration (NOAA) Physical Sciences Laboratory (PSL) time-series file \cite{psl_csv}. The study area is hydrologic unit code 2 region 17, restricted to station elevations from 500--4{,}500~m.
+
+The source records cover available months between December 1980 and April 2026. A winter is labeled by its ending year. After requiring five SWE observations and five matching Ni\~no 3.4 values, the analyzed station--seasons span ending years 1982--2026, corresponding to winters 1981/82--2025/26 (45 winters). This period is determined by the records retained for analysis, not by an assumed station installation date.
+
+\paragraph{Seasonal aggregation.}
+For each station and winter, peak SWE was the maximum monthly value from December through April. Each monthly SWE observation was paired with the preceding month's Ni\~no 3.4 anomaly; the five paired values from November through March were averaged to give seasonal Ni\~no 3.4. Station--seasons with fewer than five SWE observations or fewer than five paired anomalies were excluded. Of 11{,}264 candidate station--seasons, 301 (2.7\%) were excluded, leaving 10{,}963 station--seasons from 288 stations.
+
+Monthly SWE is serially and seasonally structured: raw SWE has median station-specific autocorrelation $r=0.76$ at both one- and twelve-month lags. After subtracting each station's calendar-month mean, the median anomaly autocorrelation is $0.70$ at one month and $0.01$ at twelve months. The twelve-month raw-SWE correlation reflects the recurring annual snow cycle; the calendar-month anomaly removes that seasonal pattern. At the station--season level, peak-SWE lag-one autocorrelation is $-0.02$; seasonal Ni\~no 3.4 lag-one and lag-two autocorrelations are $-0.07$ and $-0.36$, respectively. These diagnostics motivate seasonal aggregation but do not establish independence between winters.
+
+\paragraph{Cell definition and cell--season outcome.}
+Station elevations were divided into global terciles using unique eligible station sites. The cut-points were 1{,}477.264~m and 1{,}880.616~m; for display these are rounded to 1{,}477~m and 1{,}881~m, while assignments use the unrounded values. Each analysis cell is one HUC6 watershed crossed with one elevation tercile. HUC6 is used as a watershed proxy, not as a climate zone. Of the 60 possible combinations across 20 watersheds, 43 contain stations and 17 are empty. Empty combinations have no observations or estimates. Cell support was defined as at least 20 distinct cell--seasons; all 43 occupied cells exceed this floor, with 40--45 seasons each, so no cells or station--seasons were removed by the support filter.
+
+For each cell and winter, cell peak SWE is the arithmetic mean of the peak SWE values at its contributing stations, with equal station weights. The response is $\log(1+\overline{\mathrm{SWE}}_{c,t})$, where $\overline{\mathrm{SWE}}_{c,t}$ is that cell-season arithmetic mean in millimeters. The model therefore concerns the transformed cell-season mean, not the mean of station-level log SWE. Average cell-season SWE ranges from 105.8 to 1{,}420.6~mm when averaged over winters within each cell.
+
+\paragraph{Model and inference.}
+For each occupied cell $c$ and winter $t$, we fitted
+\begin{equation}
+\log\!\left(1+\overline{\mathrm{SWE}}_{c,t}\right)
+=\alpha_c+\beta_c N_t+\gamma_c(t-\bar{t}_c)+\varepsilon_{c,t},
+\label{eq:model}
+\end{equation}
+where $N_t$ is seasonal Ni\~no 3.4 in degrees Celsius and the centered time term adjusts for a linear trend. The estimand reported is $100\{\exp(\beta_c)-1\}$, the percent change in $1+\overline{\mathrm{SWE}}$ per $+1\,^{\circ}\mathrm{C}$ of Ni\~no 3.4, conditional on the linear time trend. It is not an exact percent change in SWE itself, particularly at low SWE, and is not a ratio of arithmetic SWE means.
+
+Standard errors use the Newey--West heteroskedasticity- and autocorrelation-consistent (HAC) covariance estimator with a Bartlett kernel. For each cell with $T$ consecutive annual observations, the maximum lag is $\lfloor4(T/100)^{2/9}\rfloor$; for the observed $T=40$--45, this gives three lags in every cell. The statsmodels fit applies its small-sample covariance correction and uses a normal reference distribution (\texttt{use\_t=False}). Thus, the reported 95\% intervals are normal HAC intervals, not $t(n-3)$ intervals. Durbin--Watson values from the trend-adjusted models are used descriptively, not as formal tests. Estimates and intervals are reported separately by cell without multiplicity adjustment.
+
+\section{Results}
+\paragraph{Seasonal completeness and cell support.}
+The incomplete-window filter changed the pooled station--season SWE--Ni\~no 3.4 Pearson correlation from $r=-0.142$ to $r=-0.145$ (about 2.1\% of pooled variance after filtering). This pooled correlation combines between-station and within-station variation and is not the cell-level estimand. Excluded station--seasons had a lower observed mean peak (484.5 vs.\ 560.1~mm), but incomplete windows have fewer opportunities to capture a seasonal maximum; this comparison does not establish that their underlying snowpacks were smaller or that selection bias is absent.
+
+The 43 occupied cells contribute 1{,}920 unique cell--seasons. Ten cells have no more than two stations, and cell support ranges from 40 to 45 winters. Because all stations in a cell-season share the same seasonal Ni\~no 3.4 value, station--season rows are not independent ENSO observations; the temporal unit for each cell model is the cell--season. Spatial dependence between neighboring cell estimates is not modeled.
+
+\paragraph{Variance and temporal diagnostics.}
+The Koenker studentized Breusch--Pagan statistic decreased from 325.6 on raw cell-season SWE to 169.2 after the $\log(1+\mathrm{SWE})$ transformation, but both tests rejected constant variance (both $p<10^{-16}$). The transformation therefore did not eliminate heteroskedasticity. Across the 43 trend-adjusted cell models, Durbin--Watson statistics had a median of 1.95 and ranged from 1.61 to 2.34. These summaries are descriptive; HAC standard errors were retained to allow for heteroskedasticity and residual serial dependence.
+
+In an additive fixed-effects decomposition of station-season $\log(1+\mathrm{SWE})$, the combined station and season model explained 81.5\% of the variance. Adding station effects after season effects accounted for 68.9\% of total variance (conditional partial $R^2=0.788$); adding season effects after station effects accounted for 12.6\% (conditional partial $R^2=0.405$). These conditional contributions are descriptive and need not sum to the combined $R^2$. We do not report F-test $p$-values: an independent-row reference would ignore repeated stations and shared, potentially serially dependent seasons.
+
+The median estimated temporal coefficient $\gamma_c$ was $-0.0055$ log points per year (interquartile range $-0.0105$ to $-0.0025$). Separately, the mean station-climatology of the represented roster increased by an estimated 0.522~mm per year (HAC standard error 0.166, $p=0.003$). The latter describes changing station representation, not a within-station snowpack trend. A sensitivity analysis retained only stations observed in at least 90\% of the seasons available in their cell. It removed 2{,}104 of 10{,}963 station--season rows (19.2\%); all 43 cell coefficients remained negative. The median absolute change in the reported percent estimate was 0.07 percentage points, and the largest change was 5.42 points in cell 170601, elevation tercile 1. We retain the full station set as the primary analysis to preserve station support, while treating this sensitivity as evidence that some cell estimates depend on roster composition.
+
+\paragraph{Ni\~no 3.4 associations.}
+All 43 cell point estimates were negative. The median estimated change in $1+\overline{\mathrm{SWE}}$ was $-7.7\%$ per $+1\,^{\circ}\mathrm{C}$ of seasonal Ni\~no 3.4, with a range from $-22.6\%$ to $-3.0\%$. Twenty-four of 43 unadjusted 95\% HAC intervals excluded zero, and none indicated a positive association. The intervals are not multiplicity-adjusted; if all 43 null hypotheses were true and independent, about 2.2 intervals would be expected to exclude zero by chance. Cell estimates are spatially dependent, so that calculation is only a reference point, not a family-wise error estimate. The full cell results are in Table~\ref{tab:cells}.
+Figure~\ref{fig:swe_enso_station} illustrates the monthly pairing at Stampede Pass. Figures~\ref{fig:season_swe_enso} and~\ref{fig:enso_swe_cell} show cell-season means for the HUC6 171100, elevation-tercile 1 cell that contains the station; these unadjusted plots are illustrative, not substitutes for the trend-adjusted models.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{./images/o2/swe_enso_monthly_stampede-pass.png}
+\caption{Monthly SWE and preceding-month Ni\~no 3.4 anomaly at Stampede Pass, November 2023--April 2026. Shading separates winter seasons; stars mark the observed December--April peak SWE and dashed lines mark the seasonal mean of the paired Ni\~no 3.4 values.}
+\label{fig:swe_enso_station}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{./images/o2/season_vs_swe_with_enso.png}
+\caption{Cell-season mean peak SWE for HUC6 171100, elevation tercile 1 (the cell containing Stampede Pass), by winter-ending year. Points are colored by seasonal Ni\~no 3.4 category: El Ni\~no ($\geq1\,^{\circ}\mathrm{C}$), La Ni\~na ($\leq-1\,^{\circ}\mathrm{C}$), or neutral.}
+\label{fig:season_swe_enso}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{./images/o2/enso_vs_swe_stampede-pass.png}
+\caption{Cell-season mean peak SWE against seasonal Ni\~no 3.4 for HUC6 171100, elevation tercile 1 (the cell containing Stampede Pass). The line is an unadjusted least-squares fit; this plot does not adjust for the temporal trend in Equation~\ref{eq:model}.}
+\label{fig:enso_swe_cell}
+\end{figure}
+
+\clearpage
+\onecolumn
+\begin{small}
+\begin{longtable}{@{}lrrrrl@{}}
+\caption{Support and trend-adjusted Ni\~no 3.4 association by HUC6 watershed and global elevation tercile. The estimate and interval are percent changes in $1+$ cell-season mean SWE per $+1\,^{\circ}\mathrm{C}$; intervals are unadjusted 95\% normal HAC intervals. All occupied cells meet the 20-season support floor; the 17 empty combinations are omitted.}\label{tab:cells}\\
+\toprule
+HUC6 & Tercile & Stations & Seasons & Points & Estimate [95\% interval] (\%) \\
+\midrule
+\endfirsthead
+\multicolumn{6}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+\toprule
+HUC6 & Tercile & Stations & Seasons & Points & Estimate [95\% interval] (\%) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r@{}}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+170101 & 1 & 3 & 45 & 45 & $-7.66$ [$-13.04$, $-1.95$] \\
+170101 & 2 & 4 & 45 & 45 & $-7.53$ [$-12.58$, $-2.19$] \\
+170101 & 3 & 1 & 45 & 45 & $-5.34$ [$-12.42$, $2.31$] \\
+170102 & 1 & 3 & 45 & 45 & $-11.26$ [$-15.66$, $-6.64$] \\
+170102 & 2 & 18 & 45 & 45 & $-7.71$ [$-12.44$, $-2.73$] \\
+170102 & 3 & 15 & 45 & 45 & $-7.75$ [$-11.92$, $-3.39$] \\
+170103 & 1 & 5 & 45 & 45 & $-14.96$ [$-21.01$, $-8.45$] \\
+170103 & 2 & 3 & 45 & 45 & $-9.31$ [$-14.89$, $-3.36$] \\
+170200 & 1 & 9 & 45 & 45 & $-4.61$ [$-10.08$, $1.19$] \\
+170200 & 2 & 4 & 45 & 45 & $-4.19$ [$-8.54$, $0.37$] \\
+170300 & 1 & 4 & 45 & 45 & $-9.04$ [$-14.53$, $-3.20$] \\
+170300 & 2 & 5 & 45 & 45 & $-5.36$ [$-10.78$, $0.38$] \\
+170401 & 3 & 12 & 45 & 45 & $-6.94$ [$-13.52$, $0.14$] \\
+170402 & 2 & 2 & 40 & 40 & $-7.21$ [$-16.85$, $3.54$] \\
+170402 & 3 & 32 & 45 & 45 & $-4.64$ [$-12.11$, $3.47$] \\
+170501 & 1 & 1 & 40 & 40 & $-10.92$ [$-25.28$, $6.20$] \\
+170501 & 2 & 12 & 45 & 45 & $-5.64$ [$-13.74$, $3.21$] \\
+170501 & 3 & 17 & 45 & 45 & $-4.71$ [$-12.14$, $3.36$] \\
+170502 & 2 & 5 & 45 & 45 & $-6.33$ [$-13.58$, $1.53$] \\
+170601 & 1 & 2 & 45 & 45 & $-19.68$ [$-32.62$, $-4.27$] \\
+170601 & 2 & 4 & 45 & 45 & $-8.19$ [$-15.06$, $-0.75$] \\
+170601 & 3 & 2 & 45 & 45 & $-6.08$ [$-11.10$, $-0.77$] \\
+170602 & 2 & 2 & 45 & 45 & $-6.86$ [$-13.35$, $0.13$] \\
+170602 & 3 & 8 & 45 & 45 & $-5.63$ [$-11.91$, $1.10$] \\
+170603 & 1 & 3 & 42 & 42 & $-17.88$ [$-23.88$, $-11.40$] \\
+170603 & 2 & 5 & 44 & 44 & $-8.12$ [$-14.92$, $-0.77$] \\
+170603 & 3 & 2 & 45 & 45 & $-11.50$ [$-15.87$, $-6.90$] \\
+170701 & 1 & 5 & 45 & 45 & $-17.27$ [$-26.22$, $-7.23$] \\
+170701 & 2 & 6 & 45 & 45 & $-10.77$ [$-18.02$, $-2.87$] \\
+170702 & 2 & 3 & 45 & 45 & $-6.52$ [$-15.25$, $3.11$] \\
+170703 & 1 & 1 & 45 & 45 & $-22.64$ [$-36.71$, $-5.45$] \\
+170703 & 2 & 6 & 45 & 45 & $-8.28$ [$-15.85$, $-0.04$] \\
+170800 & 1 & 16 & 45 & 45 & $-17.42$ [$-25.56$, $-8.38$] \\
+170800 & 2 & 1 & 45 & 45 & $-11.17$ [$-16.72$, $-5.25$] \\
+170900 & 1 & 15 & 45 & 45 & $-22.06$ [$-30.67$, $-12.38$] \\
+170900 & 2 & 3 & 45 & 45 & $-15.62$ [$-24.70$, $-5.44$] \\
+171003 & 1 & 3 & 45 & 45 & $-14.34$ [$-26.82$, $0.28$] \\
+171003 & 2 & 3 & 45 & 45 & $-7.47$ [$-19.07$, $5.79$] \\
+171100 & 1 & 26 & 45 & 45 & $-15.01$ [$-21.42$, $-8.07$] \\
+171100 & 2 & 9 & 45 & 45 & $-7.19$ [$-11.63$, $-2.53$] \\
+171100 & 3 & 1 & 44 & 44 & $-4.41$ [$-10.61$, $2.23$] \\
+171200 & 2 & 3 & 45 & 45 & $-6.97$ [$-19.09$, $6.95$] \\
+171200 & 3 & 4 & 45 & 45 & $-3.02$ [$-13.13$, $8.26$] \\
+\end{longtable}
+\end{small}
+\twocolumn
+
+\section{Discussion}
+The estimated Ni\~no 3.4 associations are negative in every occupied cell after adjustment for a linear temporal trend, but their magnitudes and interval widths differ. The cell-scale estimand is the percent change in $1+$ the arithmetic mean of station peak SWE, not a direct multiplicative change in SWE. Differences in baseline cell means (105.8--1{,}420.6~mm) and in station support make that distinction important.
+Figure~\ref{fig:huc6_maps} provides the corresponding watershed-scale spatial context. The maps show point estimates for occupied HUC6--elevation combinations; gray outlines denote watersheds without an estimate in that elevation tercile. Estimates are consistently below 1.0 on the multiplicative scale, visually reflecting the negative model coefficients, although the map does not depict interval uncertainty or formally test spatial differences. The low-elevation and mid-elevation panels include more strongly negative estimates in several western and northern watersheds, whereas the high-elevation panel has generally weaker contrasts and includes fewer occupied cells. These descriptions remain exploratory because the cell estimates share climate forcing and may share spatial dependence.
+
+\begin{figure*}[ht]
+\centering
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{./images/geojson/huc6_low_coef.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{./images/geojson/huc6_mid_coef.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{./images/geojson/huc6_high_coef.pdf}
+\end{minipage}
+\caption{Spatial distribution of trend-adjusted Ni\~no 3.4 coefficients across occupied HUC6 watershed--elevation cells. Panels show low, middle, and high global elevation terciles, from left to right. Map labels are multiplicative coefficient values, $\exp(\beta_c)$, for the effect of a $+1\,^{\circ}\mathrm{C}$ seasonal Ni\~no 3.4 increase on $1+$ cell-season mean SWE; values below 1 correspond to negative percentage associations. Gray outlines indicate cells with no stations in the displayed elevation tercile.}
+\label{fig:huc6_maps}
+\end{figure*}
+
+\section{Limitations}
+The restriction to SNOTEL stations is non-random, station coverage changes over time, and HUC6 watersheds are only spatial proxies. The roster-composition trend and the 90\%-presence sensitivity show that changing station representation matters in at least some cells. The linear time term is a modeling adjustment, not a mechanistic attribution to warming; nonlinear trends or other temporal confounders may remain. Cell estimates share the same climate series and nearby watersheds, so estimates are not independent. In addition, the 43 confidence intervals are unadjusted for multiple comparisons, and several cells have very few stations. These limits preclude causal claims and strong ranking of cells.
+
+\section{Conclusion}
+Across 43 occupied HUC6-by-elevation cells, the estimated association between seasonal Ni\~no 3.4 and trend-adjusted peak SWE was negative, with a median change of $-7.7\%$ in $1+$ cell-mean SWE per $+1\,^{\circ}\mathrm{C}$. Twenty-four unadjusted 95\% HAC intervals excluded zero. The results describe spatially varying associations in the observed SNOTEL network; they do not establish ENSO causation or statistically significant differences between watersheds.
+
+\paragraph{Data and code availability.}
+The processed data and coefficient table are available in the project dataset on Kaggle \href{https://www.kaggle.com/datasets/nicomnguez/enso-and-swe-by-zone-and-elevation-pnw}{(ENSO and SWE by zone and elevation in the Pacific Northwest)}. The analysis scripts and calculation summaries are included with the project repository.
+
+\begin{thebibliography}{4}
+\bibitem{awdb} U.S. Department of Agriculture, Natural Resources Conservation Service, National Water and Climate Center, ``Air and Water Database (AWDB) REST API, v1.'' \url{https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1}; API documentation: \url{https://wcc.sc.egov.usda.gov/awdbRestApi/swagger-ui/index.html}.
+\bibitem{cayan1996} D.~R. Cayan, ``Interannual climate variability and snowpack in the western United States,'' \emph{Journal of Climate}, vol.~9, no.~5, pp.~928--948, 1996. \url{https://doi.org/10.1175/1520-0442(1996)009<0928:ICVASI>2.0.CO;2}.
+\bibitem{mote2008} P.~W. Mote, A.~F. Hamlet, and E.~Salath\'e, ``Has spring snowpack declined in the Washington Cascades?'' \emph{Hydrology and Earth System Sciences}, vol.~12, no.~1, pp.~193--206, 2008. \href{https://doi.org/10.5194/hess-12-193-2008}{doi:10.5194/hess-12-193-2008}.
+\bibitem{psl_csv} NOAA Physical Sciences Laboratory, ``Monthly Ni\~no 3.4 anomaly index, long record (1870--present),'' monthly time series in CSV. \url{https://psl.noaa.gov/data/timeseries/month/data/nino34.long.anom.csv}.
+\end{thebibliography}
+
+\end{document}

@@ -42,6 +42,8 @@ def measure_station_season_stability(
             "and three seasons"
         )
 
+    station_season_variance = _measure_station_season_variance(dataset)
+
     station_climatology = dataset.groupby("station_name")["SWE_mm"].mean()
     station_seasons = dataset[["station_name", "season"]].copy()
     station_seasons["station_climatology_mm"] = station_seasons[
@@ -148,9 +150,115 @@ def measure_station_season_stability(
     }
     return update_result_file(
         result_path,
-        {"station_snowiness_trend": station_snowiness_trend},
+        {
+            "station_snowiness_trend": station_snowiness_trend,
+            "station_season_variance": station_season_variance,
+        },
         remove_keys=("station_season_stability",),
     )
+
+
+def _measure_station_season_variance(dataset):
+    swe_values = dataset["SWE_mm"].to_numpy(dtype=float)
+    if not np.isfinite(swe_values).all() or (swe_values < 0).any():
+        raise ValueError("SWE_mm must be finite and nonnegative")
+    log_swe = np.log1p(swe_values)
+    total_sum_squares = float(np.sum((log_swe - log_swe.mean()) ** 2))
+    if total_sum_squares <= 0:
+        raise ValueError("station-season SWE must have nonzero variance")
+
+    station_effects = pd.get_dummies(
+        dataset["station_name"].astype("category"),
+        drop_first=True,
+        dtype=float,
+    ).add_prefix("station_")
+    season_effects = pd.get_dummies(
+        dataset["season"].astype("category"),
+        drop_first=True,
+        dtype=float,
+    ).add_prefix("season_")
+    intercept = pd.DataFrame({"const": 1.0}, index=dataset.index)
+
+    station_only = sm.OLS(
+        log_swe,
+        pd.concat([intercept, station_effects], axis=1),
+    ).fit()
+    season_only = sm.OLS(
+        log_swe,
+        pd.concat([intercept, season_effects], axis=1),
+    ).fit()
+    combined = sm.OLS(
+        log_swe,
+        pd.concat([intercept, station_effects, season_effects], axis=1),
+    ).fit()
+
+    def conditional_share(reduced_sum_squares):
+        explained_sum_squares = float(reduced_sum_squares - combined.ssr)
+        tolerance = np.finfo(float).eps * total_sum_squares * 100
+        if explained_sum_squares < -tolerance:
+            raise ValueError(
+                "combined model explains less variance than a reduced model"
+            )
+        explained_sum_squares = max(explained_sum_squares, 0.0)
+        if reduced_sum_squares <= tolerance:
+            partial_r_squared = 0.0
+        else:
+            partial_r_squared = explained_sum_squares / reduced_sum_squares
+        return (
+            explained_sum_squares / total_sum_squares,
+            partial_r_squared,
+        )
+
+    station_total_share, station_partial_r_squared = conditional_share(
+        season_only.ssr
+    )
+    season_total_share, season_partial_r_squared = conditional_share(
+        station_only.ssr
+    )
+    return {
+        "model": (
+            "Descriptive OLS variance decomposition of log1p(SWE_mm) using "
+            "additive station and season fixed effects."
+        ),
+        "observation_unit": "station-season",
+        "observation_count": len(dataset),
+        "station_count": int(dataset["station_name"].nunique()),
+        "season_count": int(dataset["season"].nunique()),
+        "station_only_r_squared": round(
+            1 - float(station_only.ssr) / total_sum_squares,
+            6,
+        ),
+        "season_only_r_squared": round(
+            1 - float(season_only.ssr) / total_sum_squares,
+            6,
+        ),
+        "combined_r_squared": round(
+            1 - float(combined.ssr) / total_sum_squares,
+            6,
+        ),
+        "station_incremental_share_of_total_variance": round(
+            station_total_share,
+            6,
+        ),
+        "station_partial_r_squared_given_season": round(
+            station_partial_r_squared,
+            6,
+        ),
+        "season_incremental_share_of_total_variance": round(
+            season_total_share,
+            6,
+        ),
+        "season_partial_r_squared_given_station": round(
+            season_partial_r_squared,
+            6,
+        ),
+        "inference": (
+            "Descriptive only. No F-test p-values are reported because the "
+            "station-season rows share station and season effects and seasons "
+            "may be serially dependent; an independent-row F test would not "
+            "provide valid inference."
+        ),
+    }
 
 
 def main():

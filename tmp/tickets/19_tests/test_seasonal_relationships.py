@@ -24,21 +24,24 @@ class SeasonalRelationshipsPlotTests(unittest.TestCase):
             [
                 {
                     "station_name": station,
+                    "cell_id": cell_id,
                     "season": season,
                     "SWE_mm": swe,
+                    "cell_SWE_c": cell_swe,
                     "ENSO_c": enso,
                 }
-                for station, season, swe, enso in [
-                    ("Stampede Pass", 2000, 100.0, -1.5),
-                    ("Stampede Pass", 2001, 150.0, 0.2),
-                    ("Stampede Pass", 2002, 200.0, 1.5),
-                    ("Other Station", 2000, 900.0, 1.8),
+                for station, cell_id, season, swe, cell_swe, enso in [
+                    ("Stampede Pass", "171100_1", 2000, 100.0, 80.0, -1.5),
+                    ("Other Station", "171100_1", 2000, 900.0, 80.0, -1.5),
+                    ("Stampede Pass", "171100_1", 2001, 150.0, 120.0, 0.2),
+                    ("Stampede Pass", "171100_1", 2002, 200.0, 220.0, 1.5),
+                    ("Other Station", "other_cell", 2000, 9000.0, 9000.0, 2.0),
                 ]
             ]
         )
 
         with tempfile.TemporaryDirectory() as tmp:
-            dataset_path = Path(tmp) / "ds2.csv"
+            dataset_path = Path(tmp) / "ds3.csv"
             output_dir = Path(tmp) / "images"
             frame.to_csv(dataset_path, index=False)
 
@@ -49,31 +52,29 @@ class SeasonalRelationshipsPlotTests(unittest.TestCase):
             try:
                 self.assertTrue((output_dir / "season_vs_swe_with_enso.png").is_file())
                 self.assertTrue(
-                    (output_dir / "enso_vs_swe_sampede-pass.png").is_file()
+                    (output_dir / "enso_vs_swe_stampede-pass.png").is_file()
                 )
 
                 season_axis = seasonal_figure.axes[0]
                 relationship_axis = relationship_figure.axes[0]
-                self.assertEqual(season_axis.get_xlabel(), "Winter season ending year")
+                self.assertEqual(season_axis.get_xlabel(), "Season")
                 self.assertEqual(season_axis.get_ylabel(), "SWE (mm)")
                 self.assertEqual(
                     relationship_axis.get_xlabel(),
-                    "Seasonal ENSO anomaly (°C)",
+                    "Seasonal Niño 3.4 anomaly (°C)",
                 )
                 self.assertEqual(relationship_axis.get_ylabel(), "SWE (mm)")
                 self.assertEqual(
                     season_axis.collections[0].get_offsets().tolist(),
-                    [[2000.0, 100.0], [2001.0, 150.0], [2002.0, 200.0]],
+                    [[2000.0, 80.0], [2001.0, 120.0], [2002.0, 220.0]],
                 )
                 self.assertEqual(
                     relationship_axis.collections[0].get_offsets().tolist(),
-                    [[-1.5, 100.0], [0.2, 150.0], [1.5, 200.0]],
+                    [[-1.5, 80.0], [0.2, 120.0], [1.5, 220.0]],
                 )
 
-                for figure in (seasonal_figure, relationship_figure):
-                    caption = " ".join(text.get_text() for text in figure.texts)
-                    self.assertIn("temporal term", caption)
-                    self.assertIn("final model", caption)
+                self.assertEqual(seasonal_figure.texts, [])
+                self.assertEqual(relationship_figure.texts, [])
             finally:
                 plt.close(seasonal_figure)
                 plt.close(relationship_figure)

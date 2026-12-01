@@ -43,6 +43,7 @@ python -m src.o2.calc.measure_selection_bias
 python -m src.o4.calc.measure_selection_bias
 python -m src.o4.calc.measure_homoscedasticity
 python -m src.o4.calc.measure_station_season_stability
+python -m src.o4.calc.measure_station_set_sensitivity
 python -m src.o4.calc.measure_support_and_durbin_watson
 python -m src.o4.calc.measure_hac_parameters
 python -m src.o4.coeff

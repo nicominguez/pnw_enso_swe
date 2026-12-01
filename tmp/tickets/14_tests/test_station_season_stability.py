@@ -49,6 +49,7 @@ class StationSeasonStabilityTests(unittest.TestCase):
             saved_result = json.loads(result_path.read_text())
 
         analysis = result["station_snowiness_trend"]
+        variance = result["station_season_variance"]
         self.assertEqual(analysis["test"], "OLS linear trend with HAC standard errors")
         self.assertEqual(analysis["station_count"], 3)
         self.assertEqual(analysis["season_count"], 20)
@@ -61,6 +62,28 @@ class StationSeasonStabilityTests(unittest.TestCase):
         self.assertTrue(saved_result["existing_result"])
         self.assertNotIn("station_season_stability", saved_result)
         self.assertEqual(saved_result["station_snowiness_trend"], analysis)
+        self.assertEqual(variance["observation_unit"], "station-season")
+        self.assertEqual(variance["station_count"], 3)
+        self.assertEqual(variance["season_count"], 20)
+        self.assertGreaterEqual(
+            variance["combined_r_squared"],
+            variance["station_only_r_squared"],
+        )
+        self.assertGreaterEqual(
+            variance["combined_r_squared"],
+            variance["season_only_r_squared"],
+        )
+        self.assertGreaterEqual(
+            variance["station_incremental_share_of_total_variance"],
+            0,
+        )
+        self.assertGreaterEqual(
+            variance["season_incremental_share_of_total_variance"],
+            0,
+        )
+        self.assertNotIn("p_value", variance)
+        self.assertIn("independent-row F test", variance["inference"])
+        self.assertEqual(saved_result["station_season_variance"], variance)
 
 
 if __name__ == "__main__":

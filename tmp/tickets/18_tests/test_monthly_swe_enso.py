@@ -73,7 +73,10 @@ class MonthlySweEnsoPlotTests(unittest.TestCase):
                 self.assertTrue(output_path.is_file())
                 swe_axis, enso_axis = figure.axes
                 self.assertEqual(swe_axis.get_ylabel(), "SWE (mm)")
-                self.assertEqual(enso_axis.get_ylabel(), "ENSO (°C; previous month)")
+                self.assertEqual(
+                    enso_axis.get_ylabel(),
+                    "Niño 3.4 (°C; previous month)",
+                )
                 self.assertEqual(enso_axis.get_xlabel(), "Month")
 
                 swe_line = swe_axis.lines[0]
@@ -110,16 +113,16 @@ class MonthlySweEnsoPlotTests(unittest.TestCase):
                 )
                 self.assertTrue(
                     {
-                        "Temporada 2024",
-                        "Temporada 2025",
-                        "Temporada 2026",
-                        "pico 50",
-                        "pico 60",
-                        "pico 70",
+                        "Season 2024",
+                        "Season 2025",
+                        "Season 2026",
+                        "peak 50",
+                        "peak 60",
+                        "peak 70",
                     }.issubset({text.get_text() for text in swe_axis.texts})
                 )
                 self.assertTrue(
-                    {"media 0.20", "media 0.25"}.issubset(
+                    {"mean 0.20", "mean 0.25"}.issubset(
                         {text.get_text() for text in enso_axis.texts}
                     )
                 )

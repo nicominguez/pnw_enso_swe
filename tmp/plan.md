@@ -67,13 +67,13 @@ the eligible SNOTEL network, not a forecast or causal analysis.
 <td></td>
 </tr>
 <tr>
-<td>6 (O3/O4)</td>
+<td>6 (O3)</td>
 <td><strong>Ticket 06.</strong> Count distinct cell-seasons (winter years) per cell, not station-season rows. Remove all station-season rows belonging to cells with fewer than 20 distinct cell-seasons; retain cells with 20 or more. Write the resulting dataset to <code>data/ds3.csv</code>. Initial dataset 3 variables: {station_name, season, huc6, elevation_m, SWE_mm, n_SWE_mm, ENSO_c, n_ENSO_c, TAVG_c, n_TAVG_c, PRCP_mm, n_PRCP_mm, cell_SWE_c, cell_n_station-seasons}.</td>
 <td><strong>Ticket 12 (O4).</strong> Number of rows and stations, and a Pearson-r comparison before/after filtering cells with fewer than 20 seasons.</td>
 <td></td>
 </tr>
 <tr>
-<td>7 (O3/O4)</td>
+<td>7 (O3)</td>
 <td><strong>Ticket 07.</strong> Include <code>log1pSWE_mm</code> as a dimension in the dataset.</td>
 <td><strong>Ticket 13 (O4).</strong> Homoscedasticity test results for SWE before/after transformation.</td>
 <td></td>
@@ -99,8 +99,8 @@ the eligible SNOTEL network, not a forecast or causal analysis.
 <tr>
 <td>11 (O4)</td>
 <td></td>
-<td><strong>Ticket 17.</strong> Coefficient back-transformed confidence intervals and unbiased estimates considering general downtrend for external factors.</td>
-<td><strong>Ticket 20.</strong> Write the back-transformed per-cell estimate and HAC confidence interval table to <code>data/coeff.csv</code>.</td>
+<td><strong>Ticket 17.</strong> Coefficient back-transformed confidence intervals and unbiased estimates considering general downtrend for external factors. Write coefficient estimates and intervals to <code>data/coeff.csv</code></td>
+<td><strong>Ticket 20.</strong> Shade map HUC6 maps with estimate distance from 1 with red scale.</td>
 </tr>
 </tbody>
 </table>
