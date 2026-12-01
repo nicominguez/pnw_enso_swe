@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  2 DEC 2026 00:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  2 DEC 2026 00:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -558,13 +558,17 @@ ne 222.
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: BE0B2AA80ACEFE9DEDFC6C4F9AFAAE40;768.
  ) 
 Here is how much of TeX's memory you used:
  13474 strings out of 469006
  218519 string characters out of 5454814
- 691681 words of memory out of 5000000
+ 691559 words of memory out of 5000000
  41868 multiletter control sequences out of 15000+600000
  637211 words of font info for 125 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
