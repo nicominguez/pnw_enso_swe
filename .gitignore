@@ -3,3 +3,7 @@
 __pycache__/
 .pytest_cache/
 .DS_Store
+tmp/
+paper/paper.aux
+paper/paper.log
+paper/paper.out
