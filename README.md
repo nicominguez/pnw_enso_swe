@@ -2,6 +2,9 @@
 
 This analysis estimates separate, trend-adjusted associations between the November–March mean Niño 3.4 anomaly and December–April maximum monthly snow water equivalent (SWE). Station-season SWE maxima are averaged within occupied HUC6 watershed-proxy × global elevation-tercile cells for each winter. The analysis covers 288 SNOTEL stations, 43 occupied cells, and 45 winters (1981/82–2025/26). The model is linear in `log(1 + SWE)`. [`data/coeff.csv`](data/coeff.csv) reports `100 * (exp(beta) - 1)`, the percent change in `1 +` cell-mean SWE per +1 °C in Niño 3.4; its unadjusted 95% normal-reference HAC intervals are transformed to the same scale. The paper reports the first-order approximation `100 * beta`. These observational estimates are not causal and do not test watershed or elevation contrasts.
 
+Processed data and coefficient estimates: [Kaggle dataset](https://www.kaggle.com/datasets/nicomnguez/enso-and-swe-by-zone-and-elevation-in-the-pnw?select=ds3.csv).
+Paper: [paper/paper.pdf](paper/paper.pdf).
+
 <div align="center">
   <img src="images/geojson/huc6_low_coef.png" width="32%" alt="ENSO coefficient estimates in the low-elevation tercile">
   <img src="images/geojson/huc6_mid_coef.png" width="32%" alt="ENSO coefficient estimates in the middle-elevation tercile">
@@ -31,7 +34,7 @@ flowchart LR
 | [`results/`](results/) | Calculation summaries and diagnostics |
 | [`paper/paper.pdf`](paper/paper.pdf) | Project paper |
 
-Processed data and coefficient estimates: [Kaggle dataset](https://www.kaggle.com/datasets/nicomnguez/enso-and-swe-by-zone-and-elevation-in-the-pnw?select=ds3.csv). Code: [GitHub repository](https://github.com/nicominguez/pnw_enso_swe).
+Code: [GitHub repository](https://github.com/nicominguez/pnw_enso_swe).
 
 ## Running
 
